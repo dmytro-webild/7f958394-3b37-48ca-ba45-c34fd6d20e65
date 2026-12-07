@@ -11,23 +11,27 @@ export default function Layout() {
           navItems={[
             {
               name: "About",
-              href: "#about"
+              href: "/#about"
+            },
+            {
+              name: "About Me",
+              href: "/about"
             },
             {
               name: "Architecture",
-              href: "#product"
+              href: "/#product"
             },
             {
               name: "Services",
-              href: "#services"
+              href: "/#services"
             },
             {
               name: "Showcase",
-              href: "#showcase"
+              href: "/#showcase"
             },
             {
               name: "FAQ",
-              href: "#faq-tray-accordion-1"
+              href: "/#faq-tray-accordion-1"
             }
           ]}
           cta={{
@@ -70,16 +74,20 @@ export default function Layout() {
               title: "Company",
               links: [
                 {
+                  text: "About Me",
+                  href: "/about"
+                },
+                {
                   text: "About Infrastructure",
-                  href: "#about"
+                  href: "/#about"
                 },
                 {
                   text: "Technical Scope",
-                  href: "#product"
+                  href: "/#product"
                 },
                 {
                   text: "Infrastructure Focus",
-                  href: "#showcase"
+                  href: "/#showcase"
                 }
               ]
             },
