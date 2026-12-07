@@ -36,7 +36,7 @@ export default function HomePage() {
           kpis={[
             {
               label: "Network Infrastructure",
-              value: "Configured & Tested"
+              value: ""
             },
             {
               label: "Server Systems",
