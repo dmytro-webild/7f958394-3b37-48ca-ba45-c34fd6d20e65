@@ -15,7 +15,7 @@ export default function HomePage() {
         <HeroBoardFrame
           title="Reliable IT. Built Around Your Business."
           description="Networking, servers, virtualization, backup, and security—planned, configured, and supported with clarity."
-          locationLine="Based in Ajman, UAE • Support by arrangement"
+          locationLine="Based in UAE • Support by arrangement"
           primaryButton={{
             text: "Discuss Your IT Needs",
             href: "https://wa.me/971545406402",
