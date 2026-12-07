@@ -103,7 +103,7 @@ export default function HomePage() {
               title: "Control Who Connects",
               description: "Review firewall rules, configure VPN access and separate network traffic with VLANs.",
               note: "Firewall rules & VPN access",
-              imageSrc: "https://img.b2bpic.net/free-photo/electrician-overalls-focused-work-switchboard-with-fuses-using-tablet_169016-66862.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/electrician-overalls-focused-work-switchboard-with-fuses-using-tablet_169016-66862.jpg?_wi=1",
               imageAlt: "Firewall security setup"
             },
             {
@@ -112,7 +112,7 @@ export default function HomePage() {
               title: "Support with a Clear Scope",
               description: "Support for existing systems and planned upgrades, with availability and scope agreed in advance.",
               note: "Documented handover",
-              imageSrc: "https://img.b2bpic.net/free-photo/businessman-working-computer-with-green-monitor-office-worker_482257-32814.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/businessman-working-computer-with-green-monitor-office-worker_482257-32814.jpg?_wi=1",
               imageAlt: "IT infrastructure support"
             }
           ]}
@@ -171,7 +171,7 @@ export default function HomePage() {
             {
               title: "Veeam Backup",
               description: "Automated Veeam backup configuration, job monitoring, and regular restore testing.",
-              imageSrc: "https://img.b2bpic.net/free-photo/electrician-overalls-focused-work-switchboard-with-fuses-using-tablet_169016-66862.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/electrician-overalls-focused-work-switchboard-with-fuses-using-tablet_169016-66862.jpg?_wi=2",
               imageAlt: "Veeam backup management"
             },
             {
@@ -203,7 +203,7 @@ export default function HomePage() {
               quote: "Start with your requirements and current issues.",
               name: "Understand",
               role: "Requirement Analysis",
-              imageSrc: "https://img.b2bpic.net/free-photo/businessman-working-computer-with-green-monitor-office-worker_482257-32814.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/businessman-working-computer-with-green-monitor-office-worker_482257-32814.jpg?_wi=2",
               stats: [
                 {
                   label: "Phase",
@@ -220,7 +220,7 @@ export default function HomePage() {
               quote: "Define the work, responsibilities and delivery expectations.",
               name: "Agree",
               role: "Scope Definition",
-              imageSrc: "https://img.b2bpic.net/free-photo/electrician-overalls-focused-work-switchboard-with-fuses-using-tablet_169016-66862.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/electrician-overalls-focused-work-switchboard-with-fuses-using-tablet_169016-66862.jpg?_wi=3",
               stats: [
                 {
                   label: "Phase",
@@ -237,7 +237,7 @@ export default function HomePage() {
               quote: "Configure, test and document the agreed solution.",
               name: "Deliver",
               role: "Implementation & Handover",
-              imageSrc: "https://img.b2bpic.net/free-photo/male-electrician-works-switchboard-overalls-against-backdrop-emergency-lighting_169016-66784.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/male-electrician-works-switchboard-overalls-against-backdrop-emergency-lighting_169016-66784.jpg?_wi=1",
               stats: [
                 {
                   label: "Phase",
@@ -314,7 +314,7 @@ export default function HomePage() {
           sendingText="Sending request..."
           successText="Thank you. Mohsen will contact you shortly."
           errorText="Unable to send. Please contact via WhatsApp +971 54 540 6402 or email mohsen.keyhan1990@gmail.com."
-          imageSrc="https://img.b2bpic.net/free-photo/male-electrician-works-switchboard-overalls-against-backdrop-emergency-lighting_169016-66784.jpg"
+          imageSrc="https://img.b2bpic.net/free-photo/male-electrician-works-switchboard-overalls-against-backdrop-emergency-lighting_169016-66784.jpg?_wi=2"
           imageAlt="Mohsen Keyhan IT infrastructure support"
           ariaLabel="Contact Mohsen Keyhan IT technical support"
         />
