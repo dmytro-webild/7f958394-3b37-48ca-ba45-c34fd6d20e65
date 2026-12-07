@@ -3,7 +3,7 @@ import { motion, useReducedMotion, useScroll, useSpring, useTransform, type Moti
 import { List, ShieldCheck, Wifi, Server } from "lucide-react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import MakroTitle from "@/components/kit/MakroTitle";
+import CurvedSheetTransition from "@/components/showcase/CurvedSheetTransition";
 import { MotionMedia } from "@/components/kit/Media";
 import BeamsBackground from "@/components/backgrounds/BeamsBackground";
 import SoundRing from "@/components/kit/SoundRing";
@@ -26,6 +26,69 @@ type HeroBoardFrameProps = {
   introDelay?: number;
   ariaLabel?: string;
   className?: string;
+};
+
+type ArchedHeadlineProps = {
+  text: string;
+  tag?: "h1" | "h2" | "h3";
+  className?: string;
+  delay?: number;
+};
+
+const ArchedHeadline = ({ text, tag: Tag = "h1", className, delay = 0 }: ArchedHeadlineProps) => {
+  const reduce = useReducedMotion();
+  const rawLines = text.split(/(?<=\.)\s+/).filter(Boolean);
+  const lines = rawLines.length > 0 ? rawLines : [text];
+
+  return (
+    <Tag className={cn("relative font-[family-name:var(--font-heading)] font-serif text-white text-center leading-[1.25] tracking-[var(--heading-tracking)]", className)}>
+      <span className="sr-only">{text}</span>
+      <span aria-hidden="true" className="flex flex-col items-center gap-[0.25em] w-full">
+        {lines.map((line, lineIdx) => {
+          const words = line.split(" ").filter(Boolean);
+          const totalLineChars = words.join("").length;
+          const lineStartIndex = lines.slice(0, lineIdx).reduce((acc, l) => acc + l.split(" ").join("").length, 0);
+          let charCounterInLine = 0;
+
+          return (
+            <span key={lineIdx} className="inline-flex flex-wrap justify-center gap-x-[0.28em] gap-y-[0.1em] max-w-full">
+              {words.map((word, wordIdx) => {
+                const chars = word.split("");
+                return (
+                  <span key={wordIdx} className="inline-flex whitespace-nowrap overflow-visible">
+                    {chars.map((char) => {
+                      const j = charCounterInLine++;
+                      const globalIdx = lineStartIndex + j;
+                      const norm = totalLineChars > 1 ? (j - (totalLineChars - 1) / 2) / ((totalLineChars - 1) / 2) : 0;
+                      // Curved arch offset (highest in center)
+                      const arcY = -(1 - norm * norm) * 14;
+                      const arcRotate = norm * 7;
+
+                      return (
+                        <motion.span
+                          key={globalIdx}
+                          initial={reduce ? false : { opacity: 0, y: arcY + 40, rotate: arcRotate, scale: 0.8 }}
+                          animate={{ opacity: 1, y: arcY, rotate: arcRotate, scale: 1 }}
+                          transition={{
+                            duration: 0.65,
+                            ease: [0.22, 1, 0.36, 1],
+                            delay: delay + globalIdx * 0.02,
+                          }}
+                          style={{ display: "inline-block", transformOrigin: "50% 100%" }}
+                        >
+                          {char}
+                        </motion.span>
+                      );
+                    })}
+                  </span>
+                );
+              })}
+            </span>
+          );
+        })}
+      </span>
+    </Tag>
+  );
 };
 
 const spring = { type: "spring", bounce: 0.2, duration: 1 } as const;
@@ -103,6 +166,9 @@ const HeroBoardFrame = ({
       aria-label={ariaLabel ?? "Hero"}
       className={cn("relative isolate overflow-hidden bg-black pb-[var(--section-space)] pt-[clamp(5.5rem,8vw,7.5rem)] text-white", className)}
     >
+      {/* Curved Sheet Loading Screen Reveal */}
+      <CurvedSheetTransition />
+
       {/* Animated Beams Background */}
       <BeamsBackground lines={52} beams={48} className="opacity-40" />
 
@@ -159,13 +225,11 @@ const HeroBoardFrame = ({
               </motion.div>
             )}
 
-            <MakroTitle
+            <ArchedHeadline
               tag="h1"
               text={title}
-              immediate
-              byLine
-              delay={introDelay + 0.12}
-              className="mt-[clamp(1.25rem,2.4vw,2rem)] max-w-[14em] text-[length:var(--text-display)] leading-[1.25] tracking-[var(--heading-tracking)] text-white"
+              delay={introDelay + 0.15}
+              className="mt-[clamp(1.25rem,2.4vw,2rem)] max-w-[16em] text-[length:var(--text-display)] text-white"
             />
 
             {description && (
@@ -181,7 +245,7 @@ const HeroBoardFrame = ({
                     whileHover={{ scale: 1.03 }}
                     whileTap={{ scale: 0.98 }}
                     href={primaryButton.href}
-                    className="btn-secondary btn-lg bg-white/10 text-white hover:bg-white/20 border border-white/20 backdrop-blur-md"
+                    className="btn-primary btn-lg"
                   >
                     {primaryButton.text}
                   </motion.a>
