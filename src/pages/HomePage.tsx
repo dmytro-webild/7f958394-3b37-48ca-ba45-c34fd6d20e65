@@ -1,3 +1,4 @@
+import HeroBoardFrame from "@/components/sections/hero/HeroBoardFrame";
 import AboutStatementIconRow from "@/components/sections/about/AboutStatementIconRow";
 import FeaturesStackingTilesMakro from "@/components/sections/features/FeaturesStackingTilesMakro";
 import FeaturesBentoWidgets from "@/components/sections/features/FeaturesBentoWidgets";
@@ -18,6 +19,53 @@ export default function HomePage() {
       <LoaderChipFill
         label="Keyhan Network Security"
       />
+
+      <div id="home" data-webild-section="HeroBoardFrame" data-webild-section-id="HeroBoardFrame-1" data-section="home">
+        <HeroBoardFrame
+          className="bg-transparent"
+          tag="IT Infrastructure & Security"
+          title="Keep your business connected and secured"
+          description="Keyhan Network Security designs, builds, and maintains enterprise networks, firewalls, servers, and multi-site IT support."
+          primaryButton={{
+            text: "Explore services",
+            href: "#services"
+          }}
+          imageSrc="https://img.b2bpic.net/free-photo/server-infrastructure-systems-delivering-ai-automation-cloud-storage_482257-124360.jpg"
+          imageAlt="server room infrastructure"
+          introDelay={1.2}
+          kpis={[
+            {
+              label: "Firewalls deployed",
+              value: "150+",
+              delta: "+15%",
+              trend: [
+                20,
+                40,
+                60,
+                90,
+                120,
+                150
+              ]
+            },
+            {
+              label: "Networks active",
+              value: "85+",
+              delta: "+12%"
+            },
+            {
+              label: "Support hours",
+              value: "5,000+",
+              trend: [
+                1000,
+                2000,
+                3000,
+                4000,
+                5000
+              ]
+            }
+          ]}
+        />
+      </div>
 
       <div id="about" data-webild-section="AboutStatementIconRow" data-webild-section-id="AboutStatementIconRow-1" data-section="about" data-tone="card">
         <AboutStatementIconRow
