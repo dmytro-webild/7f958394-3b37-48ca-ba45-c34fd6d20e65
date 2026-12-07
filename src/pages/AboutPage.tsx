@@ -1,11 +1,12 @@
 import { motion, useReducedMotion } from "motion/react";
-import { GraduationCap, Mail, Phone, MapPin, Building2, UserCheck, ShieldCheck } from "lucide-react";
+import { GraduationCap, Mail, Phone, MapPin, Building2, ShieldCheck } from "lucide-react";
 import ScrollToneBackdrop from "@/components/kit/ScrollToneBackdrop";
 import StrandField from "@/components/kit/StrandField";
 import SkewMarqueeCta from "@/components/sections/cta/SkewMarqueeCta";
 import Reveal from "@/components/kit/Reveal";
 import MakroTitle from "@/components/kit/MakroTitle";
 import { useSiteForm } from "@/components/kit/submitForm";
+import Media from "@/components/kit/Media";
 
 export default function AboutPage() {
   const form = useSiteForm();
@@ -119,27 +120,12 @@ export default function AboutPage() {
             >
               <div className="rounded-[var(--radius-card)] bg-card border border-border shadow-lg p-5 sm:p-6 flex flex-col gap-5">
                 {/* Responsive Portrait Container */}
-                <div className="relative aspect-[4/5] sm:aspect-[3/4] rounded-[var(--radius-image)] overflow-hidden bg-muted/60 border border-border flex flex-col items-center justify-center p-6 text-center group">
-                  {/* Portrait Placeholder Illustration */}
-                  <div className="relative z-10 flex flex-col items-center justify-center gap-4 max-w-xs">
-                    <div className="size-20 rounded-full bg-primary/10 border border-primary/20 text-primary flex items-center justify-center shadow-inner">
-                      <UserCheck className="size-10" />
-                    </div>
-                    <div className="flex flex-col gap-1">
-                      <h3 className="font-[family-name:var(--font-heading)] text-[length:var(--text-h3)] font-semibold text-foreground">
-                        Mohsen Keyhan
-                      </h3>
-                      <p className="text-[length:var(--text-small)] text-muted-foreground font-medium">
-                        IT Consultant & Project Delivery Partner
-                      </p>
-                    </div>
-                    <div className="px-3.5 py-1.5 rounded-full bg-card/90 border border-border text-[11px] text-muted-foreground shadow-sm backdrop-blur-sm">
-                      Portrait Placeholder — UAE On-Site Support
-                    </div>
-                  </div>
-
-                  {/* Subtle background glow */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-card via-transparent to-primary/5 opacity-80" />
+                <div className="relative aspect-[4/5] sm:aspect-[3/4] rounded-[var(--radius-image)] overflow-hidden bg-muted/60 border border-border group">
+                  <Media
+                    src="https://storage.googleapis.com/webild/users/user_3N8RdR5YwzRMW7WPphcKiDpWETi/uploaded-1796648375139-lp58pg03.jpg"
+                    alt="Mohsen Keyhan — IT Consultant"
+                    className="w-full h-full object-cover object-top"
+                  />
                 </div>
 
                 <div className="pt-2 border-t border-border flex flex-col gap-2.5">
