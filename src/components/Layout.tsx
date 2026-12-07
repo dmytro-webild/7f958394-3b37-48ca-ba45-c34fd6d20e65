@@ -3,71 +3,130 @@ import NavbarFloatingPill from "@/components/navbars/NavbarFloatingPill";
 import FooterTrayWordmark from "@/components/sections/footer/FooterTrayWordmark";
 
 export default function Layout() {
-  const logoUrl = "https://storage.googleapis.com/webild/users/user_3N8RdR5YwzRMW7WPphcKiDpWETi/uploaded-1796637210380-3vmder7i.png";
-
   return (
-    <div className="relative isolate min-h-svh flex flex-col bg-[#080c14] text-slate-100 selection:bg-sky-500 selection:text-slate-950">
+    <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground" data-button="chip" data-card="tray" data-pattern="glow">
       <header data-webild-section="Header">
         <NavbarFloatingPill
-          brand="Keyhan IT"
-          logoSrc={logoUrl}
+          brand="Keyhan Network Security"
           navItems={[
-            { name: "Services", href: "#services" },
-            { name: "Problems We Solve", href: "#problems" },
-            { name: "Process", href: "#process" },
-            { name: "Engagement", href: "#engagement" },
-            { name: "About", href: "#about" },
-            { name: "FAQ", href: "#faq" },
-            { name: "Contact", href: "#contact" },
+            {
+              name: "About",
+              href: "#about"
+            },
+            {
+              name: "Architecture",
+              href: "#product"
+            },
+            {
+              name: "Services",
+              href: "#services"
+            },
+            {
+              name: "Showcase",
+              href: "#showcase"
+            },
+            {
+              name: "Clients",
+              href: "#customers"
+            },
+            {
+              name: "FAQ",
+              href: "#faq-tray-accordion-1"
+            },
+            {
+              name: "Contact",
+              href: "#contact"
+            }
           ]}
           cta={{
-            text: "Discuss IT Needs",
-            href: "https://wa.me/971545406402",
+            text: "Request Support",
+            href: "#contact"
           }}
-          introDelay={0.2}
+          introDelay={1.2}
         />
       </header>
-
-      <main className="flex-grow">
+      <main className="flex-grow" data-button="chip" data-card="tray" data-pattern="glow">
         <Outlet />
       </main>
-
-      <footer data-webild-section="Footer" data-section="footer" className="bg-[#05080f] border-t border-sky-500/15">
+      <footer data-webild-section="Footer" data-section="footer">
         <FooterTrayWordmark
-          brand="Keyhan IT"
-          logoSrc={logoUrl}
-          wordmark="Keyhan IT."
+          brand="Keyhan Network Security"
+          wordmark="Keyhan."
           columns={[
             {
               title: "Services",
               links: [
-                { text: "Networking & Wi-Fi", href: "#services" },
-                { text: "Windows Server & AD", href: "#services" },
-                { text: "VMware Virtualization", href: "#services" },
-                { text: "Veeam Backup & Recovery", href: "#services" },
-                { text: "Firewall & Security", href: "#services" },
-              ],
+                {
+                  text: "Networking & Wi-Fi",
+                  href: "#services"
+                },
+                {
+                  text: "Servers & Virtualization",
+                  href: "#services"
+                },
+                {
+                  text: "Network Security",
+                  href: "#services"
+                },
+                {
+                  text: "VoIP Telephony",
+                  href: "#services"
+                }
+              ]
             },
             {
               title: "Company",
               links: [
-                { text: "Problems We Solve", href: "#problems" },
-                { text: "Our Methodology", href: "#process" },
-                { text: "Engagement Models", href: "#engagement" },
-                { text: "About Keyhan IT", href: "#about" },
-              ],
+                {
+                  text: "About Engineering",
+                  href: "#about"
+                },
+                {
+                  text: "Core Infrastructure",
+                  href: "#product"
+                },
+                {
+                  text: "Client Reviews",
+                  href: "#customers"
+                }
+              ]
             },
             {
-              title: "Direct Contact",
+              title: "Resources",
               links: [
-                { text: "WhatsApp: +971 54 540 6402", href: "https://wa.me/971545406402" },
-                { text: "mohsen.keyhan1990@gmail.com", href: "mailto:mohsen.keyhan1990@gmail.com" },
-                { text: "Location: Ajman, UAE", href: "#contact" },
-                { text: "Schedule Assessment", href: "https://wa.me/971545406402" },
-              ],
+                {
+                  text: "Technical FAQ",
+                  href: "#faq-tray-accordion-1"
+                },
+                {
+                  text: "Request Support",
+                  href: "#contact"
+                },
+                {
+                  text: "Network Audit",
+                  href: "#contact"
+                }
+              ]
             },
+            {
+              title: "Contact",
+              links: [
+                {
+                  text: "mohsen.keyhan1990@gmail.com",
+                  href: "mailto:mohsen.keyhan1990@gmail.com"
+                },
+                {
+                  text: "WhatsApp: +971 54 540 6402",
+                  href: "https://wa.me/971545406402"
+                },
+                {
+                  text: "Direct Support",
+                  href: "#contact"
+                }
+              ]
+            }
           ]}
-          copyright="© 2026 Keyhan IT. All rights reserved. Specialist-led IT infrastructure in Ajman, UAE."
+          copyright="© 2026 Keyhan Network Security. All rights reserved."
           topText="Back to top"
         />
       </footer>
