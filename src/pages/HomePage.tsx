@@ -44,7 +44,7 @@ export default function HomePage() {
             },
             {
               label: "Security & Backup",
-              value: "Monitored & Verified"
+              value: ""
             }
           ]}
         />
