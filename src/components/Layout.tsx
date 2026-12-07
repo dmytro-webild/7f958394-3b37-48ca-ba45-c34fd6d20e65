@@ -35,8 +35,8 @@ export default function Layout() {
             }
           ]}
           cta={{
-            text: "Request Support",
-            href: "#contact-dark-form-card"
+            text: "Chat on WhatsApp",
+            href: "https://wa.me/971545406402"
           }}
           introDelay={1.2}
         />
@@ -57,15 +57,15 @@ export default function Layout() {
                   href: "#services"
                 },
                 {
-                  text: "Servers & Virtualization",
+                  text: "Windows Server & Virtualization",
                   href: "#services"
                 },
                 {
-                  text: "Network Security",
+                  text: "Backup & Security",
                   href: "#services"
                 },
                 {
-                  text: "VoIP Telephony",
+                  text: "Technical Support",
                   href: "#services"
                 }
               ]
@@ -74,16 +74,16 @@ export default function Layout() {
               title: "Company",
               links: [
                 {
-                  text: "About Engineering",
+                  text: "About Infrastructure",
                   href: "#about"
                 },
                 {
-                  text: "Core Infrastructure",
+                  text: "Technical Scope",
                   href: "#product"
                 },
                 {
-                  text: "Client Reviews",
-                  href: "#customers"
+                  text: "Infrastructure Focus",
+                  href: "#showcase"
                 }
               ]
             },
@@ -95,12 +95,8 @@ export default function Layout() {
                   href: "#faq-tray-accordion-1"
                 },
                 {
-                  text: "Request Support",
-                  href: "#contact-dark-form-card"
-                },
-                {
-                  text: "Network Audit",
-                  href: "#contact-dark-form-card"
+                  text: "Discuss Your Project",
+                  href: "https://wa.me/971545406402"
                 }
               ]
             },
@@ -108,16 +104,16 @@ export default function Layout() {
               title: "Contact",
               links: [
                 {
-                  text: "info@keyhansecurity.com",
-                  href: "mailto:info@keyhansecurity.com"
+                  text: "mohsen.keyhan1990@gmail.com",
+                  href: "mailto:mohsen.keyhan1990@gmail.com"
                 },
                 {
-                  text: "San Francisco Office",
+                  text: "Chat on WhatsApp (+971 54 540 6402)",
+                  href: "https://wa.me/971545406402"
+                },
+                {
+                  text: "Ajman, UAE (Support by arrangement)",
                   href: "#contact-dark-form-card"
-                },
-                {
-                  text: "Privacy Policy",
-                  href: "#"
                 }
               ]
             }

@@ -33,45 +33,33 @@ export interface LiquidGlassCarouselSectionProps {
 const defaultItems: LiquidGlassItem[] = [
   {
     image: "https://img.b2bpic.net/free-photo/male-electrician-uniform-working-switchboard-electricity_169016-67805.jpg",
-    title: "Enterprise Networking",
-    subtitle: "UniFi & MikroTik Wi-Fi Architecture",
-    alt: "Network engineer setting up switchboard and enterprise networking equipment"
+    title: "Networking & Wi-Fi",
+    subtitle: "UniFi, MikroTik & HP Switch Infrastructure",
+    alt: "Network engineer configuring switchboard and enterprise networking equipment"
   },
   {
     image: "https://img.b2bpic.net/free-photo/server-infrastructure-systems-delivering-ai-automation-cloud-storage_482257-124360.jpg",
-    title: "Data Center & Virtualization",
-    subtitle: "VMware Cluster Deployment",
-    alt: "High performance server infrastructure and cloud data center"
+    title: "Windows Server & Domain",
+    subtitle: "Active Directory, Group Policy & Core Services",
+    alt: "Server infrastructure and network administration"
   },
   {
     image: "https://img.b2bpic.net/free-photo/electrician-overalls-focused-work-switchboard-with-fuses-using-tablet_169016-66862.jpg",
-    title: "Firewall Defense",
-    subtitle: "Network Isolation & Encrypted VPNs",
-    alt: "Engineer configuring network firewall and security parameters"
+    title: "VMware Virtualization",
+    subtitle: "Virtual Machine Deployment & Host Management",
+    alt: "Engineer managing virtualized server infrastructure"
   },
   {
     image: "https://img.b2bpic.net/free-photo/smart-home-tablet-wall_23-2149036895.jpg",
-    title: "CCTV & Access Control",
-    subtitle: "Dahua & Hikvision Security Monitoring",
-    alt: "CCTV and security access control panel"
+    title: "Veeam Backup & Recovery",
+    subtitle: "Backup Job Setup & Restore Verification",
+    alt: "Backup and recovery configuration panel"
   },
   {
     image: "https://img.b2bpic.net/free-photo/man-working-ethernet-switch_23-2148323497.jpg",
-    title: "High-Speed Cabling",
-    subtitle: "Structured Cat6A & Fiber Patching",
-    alt: "Technician connecting ethernet cabling into enterprise network switch"
-  },
-  {
-    image: "https://img.b2bpic.net/free-photo/developer-does-server-hub-management_482257-89021.jpg",
-    title: "Active Directory & Backup",
-    subtitle: "Group Policy & Veeam Disaster Recovery",
-    alt: "Developer does server hub management"
-  },
-  {
-    image: "https://img.b2bpic.net/free-photo/male-electrician-works-switchboard-overalls-against-backdrop-emergency-lighting_169016-66784.jpg",
-    title: "Business Telephony",
-    subtitle: "Grandstream VoIP & IP Gateways",
-    alt: "IT engineer maintaining communications and telephony infrastructure"
+    title: "Firewall & VPN Security",
+    subtitle: "Encrypted Remote Access & VLAN Traffic Isolation",
+    alt: "Technician configuring network security rules on ethernet switch"
   }
 ];
 
@@ -231,10 +219,10 @@ const backgroundOf = (element: HTMLElement) => {
 };
 
 export default function LiquidGlassCarouselSection({
-  tag = "Deployment Portfolio",
-  title = "Infrastructure & security in motion",
-  highlight = "security in motion",
-  description = "Slide through live key deployments across enterprise Wi-Fi networks, VMware clusters, firewall security, and IP telephony.",
+  tag = "Infrastructure Focus",
+  title = "Infrastructure Focus",
+  highlight,
+  description = "Illustrative infrastructure imagery. Each project is scoped individually.",
   items = defaultItems,
   wheel = "horizontal",
   lensColor,

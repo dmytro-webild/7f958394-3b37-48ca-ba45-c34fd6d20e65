@@ -120,7 +120,7 @@ const HeroBoardFrame = ({
             className="pointer-events-none absolute left-[5%] top-[18%] hidden rounded-2xl bg-neutral-900/80 p-3 shadow-xl backdrop-blur-md lg:flex items-center gap-2 ring-1 ring-white/15 text-xs font-medium text-white z-20"
           >
             <ShieldCheck className="size-4 text-accent" />
-            <span>Active Firewall Protection</span>
+            <span>Network Configuration</span>
           </motion.div>
           <motion.div
             initial={{ opacity: 0, scale: 0.8 }}
@@ -129,7 +129,7 @@ const HeroBoardFrame = ({
             className="pointer-events-none absolute right-[5%] top-[15%] hidden rounded-2xl bg-neutral-900/80 p-3 shadow-xl backdrop-blur-md lg:flex items-center gap-2 ring-1 ring-white/15 text-xs font-medium text-white z-20"
           >
             <Wifi className="size-4 text-accent" />
-            <span>Gigabit Business Wi-Fi</span>
+            <span>Business Wi-Fi</span>
           </motion.div>
           <motion.div
             initial={{ opacity: 0, scale: 0.8 }}
@@ -138,7 +138,7 @@ const HeroBoardFrame = ({
             className="pointer-events-none absolute right-[4%] top-[48%] hidden rounded-2xl bg-neutral-900/80 p-3 shadow-xl backdrop-blur-md lg:flex items-center gap-2 ring-1 ring-white/15 text-xs font-medium text-white z-20"
           >
             <Server className="size-4 text-accent" />
-            <span>99.99% Server Uptime</span>
+            <span>Server Administration</span>
           </motion.div>
         </>
       )}

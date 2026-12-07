@@ -177,6 +177,14 @@ const ContactDarkFormCard = ({
               <button type="submit" disabled={form.sent || form.sending} aria-live="polite" className="btn-primary w-full disabled:cursor-default disabled:opacity-60">
                 {form.sending ? sendingText : form.failed ? errorText : submitText}
               </button>
+              <a
+                href="https://wa.me/971545406402"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-secondary w-full text-center flex items-center justify-center gap-2 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/10 transition-colors"
+              >
+                Chat on WhatsApp (+971 54 540 6402)
+              </a>
               <AnimatePresence>
                 {form.sent && (
                   <motion.p
