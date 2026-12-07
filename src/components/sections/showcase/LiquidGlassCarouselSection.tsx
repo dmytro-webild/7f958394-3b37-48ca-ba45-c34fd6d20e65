@@ -62,10 +62,10 @@ const defaultItems: LiquidGlassItem[] = [
     alt: "Technician connecting ethernet cabling into enterprise network switch"
   },
   {
-    image: "https://img.b2bpic.net/free-photo/close-up-shot-device-data-center_482257-110744.jpg",
+    image: "https://img.b2bpic.net/free-photo/developer-does-server-hub-management_482257-89021.jpg",
     title: "Active Directory & Backup",
     subtitle: "Group Policy & Veeam Disaster Recovery",
-    alt: "Server hardware racks running backup and active directory services"
+    alt: "Developer does server hub management"
   },
   {
     image: "https://img.b2bpic.net/free-photo/male-electrician-works-switchboard-overalls-against-backdrop-emergency-lighting_169016-66784.jpg",
