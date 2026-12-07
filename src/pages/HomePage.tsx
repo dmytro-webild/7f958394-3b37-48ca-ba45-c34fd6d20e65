@@ -40,7 +40,7 @@ export default function HomePage() {
             },
             {
               label: "Server Systems",
-              value: "Managed & Maintained"
+              value: ""
             },
             {
               label: "Security & Backup",
