@@ -165,7 +165,7 @@ export default function HomePage() {
             {
               title: "Servers & Virtualization",
               description: "Configure Windows Server and VMware, manage virtual machines and plan migrations with agreed maintenance windows.",
-              value: "Windows & VMware",
+              value: "",
               valueLabel: "Server Administration"
             },
             {
