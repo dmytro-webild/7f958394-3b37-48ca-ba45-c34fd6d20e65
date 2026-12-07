@@ -22,7 +22,7 @@ export default function HomePage() {
         data-webild-section="HeroBoardFrame"
         data-webild-section-id="HeroBoardFrame-1"
         data-section="home"
-        data-model='[{"x":0,"y":-0.05,"z":0,"rx":0.05,"ry":-0.3,"scale":0.95,"explode":0.0,"spread":0.0}]'
+        data-model='[{"at":0,"x":0,"y":0.02,"z":0.8,"rx":0.0,"ry":0.0,"scale":1.15,"explode":0.0,"spread":0.0,"sm":{"x":0,"scale":0.85}},{"at":1,"x":0,"y":-0.05,"z":0,"rx":0.1,"ry":-0.35,"scale":0.95,"explode":0.15,"spread":0.25,"sm":{"x":0,"scale":0.75}}]'
       >
         <HeroBoardFrame
           title="Infrastructure. Engineered to Perform."
@@ -46,7 +46,7 @@ export default function HomePage() {
         data-webild-section="ServicesSection"
         data-webild-section-id="ServicesSection-1"
         data-section="services"
-        data-model='[{"x":0.38,"y":0,"z":0,"rx":0.2,"ry":0.75,"scale":1.05,"explode":0.85,"spread":0.75}]'
+        data-model='[{"at":0,"x":0.35,"y":0.02,"z":0,"rx":0.18,"ry":0.45,"scale":1.0,"explode":0.45,"spread":0.55,"sm":{"x":0,"scale":0.75}},{"at":1,"x":0.38,"y":-0.04,"z":0,"rx":0.22,"ry":0.95,"scale":1.05,"explode":0.85,"spread":0.75,"sm":{"x":0,"scale":0.75}}]'
       >
         <ServicesSection />
       </div>
@@ -57,7 +57,7 @@ export default function HomePage() {
         data-webild-section="ProblemsSection"
         data-webild-section-id="ProblemsSection-1"
         data-section="problems"
-        data-model='[{"x":-0.38,"y":0,"z":0,"rx":-0.15,"ry":-0.85,"scale":1.1,"explode":1.15,"spread":0.85}]'
+        data-model='[{"at":0,"x":-0.35,"y":0.02,"z":0,"rx":-0.1,"ry":-0.6,"scale":1.05,"explode":0.9,"spread":0.8,"sm":{"x":0,"scale":0.75}},{"at":1,"x":-0.4,"y":-0.05,"z":0,"rx":-0.2,"ry":-1.25,"scale":1.1,"explode":1.25,"spread":0.88,"sm":{"x":0,"scale":0.75}}]'
       >
         <ProblemsSection />
       </div>
@@ -68,7 +68,7 @@ export default function HomePage() {
         data-webild-section="ProcessSection"
         data-webild-section-id="ProcessSection-1"
         data-section="process"
-        data-model='[{"x":0.38,"y":0,"z":0,"rx":0.1,"ry":1.2,"scale":1.0,"explode":0.55,"spread":0.6}]'
+        data-model='[{"at":0,"x":0.38,"y":0.02,"z":0,"rx":0.12,"ry":1.15,"scale":1.0,"explode":0.65,"spread":0.65,"sm":{"x":0,"scale":0.75}},{"at":1,"x":0.35,"y":-0.04,"z":0,"rx":0.15,"ry":0.65,"scale":0.95,"explode":0.4,"spread":0.45,"sm":{"x":0,"scale":0.75}}]'
       >
         <ProcessSection />
       </div>
@@ -79,7 +79,7 @@ export default function HomePage() {
         data-webild-section="EngagementSection"
         data-webild-section-id="EngagementSection-1"
         data-section="engagement"
-        data-model='[{"x":-0.38,"y":0,"z":0,"rx":-0.1,"ry":-1.1,"scale":0.95,"explode":0.4,"spread":0.5}]'
+        data-model='[{"at":0,"x":-0.35,"y":0.02,"z":0,"rx":-0.1,"ry":-0.85,"scale":0.95,"explode":0.35,"spread":0.45,"sm":{"x":0,"scale":0.75}},{"at":1,"x":-0.38,"y":-0.04,"z":0,"rx":-0.12,"ry":-0.45,"scale":0.9,"explode":0.25,"spread":0.35,"sm":{"x":0,"scale":0.75}}]'
       >
         <EngagementSection />
       </div>
@@ -90,7 +90,7 @@ export default function HomePage() {
         data-webild-section="AboutKeyhanSection"
         data-webild-section-id="AboutKeyhanSection-1"
         data-section="about"
-        data-model='[{"x":0.38,"y":0,"z":0,"rx":0.1,"ry":0.6,"scale":0.9,"explode":0.25,"spread":0.3}]'
+        data-model='[{"at":0,"x":0.35,"y":0.02,"z":0,"rx":0.08,"ry":0.45,"scale":0.9,"explode":0.2,"spread":0.3,"sm":{"x":0,"scale":0.7}},{"at":1,"x":0.38,"y":-0.04,"z":0,"rx":0.12,"ry":0.25,"scale":0.85,"explode":0.15,"spread":0.2,"sm":{"x":0,"scale":0.7}}]'
       >
         <AboutKeyhanSection />
       </div>
@@ -101,7 +101,7 @@ export default function HomePage() {
         data-webild-section="FaqKeyhanSection"
         data-webild-section-id="FaqKeyhanSection-1"
         data-section="faq"
-        data-model='[{"x":-0.38,"y":0,"z":0,"rx":-0.15,"ry":-0.4,"scale":0.85,"explode":0.15,"spread":0.2}]'
+        data-model='[{"at":0,"x":-0.35,"y":0.02,"z":0,"rx":-0.12,"ry":-0.3,"scale":0.85,"explode":0.15,"spread":0.2,"sm":{"x":0,"scale":0.7}},{"at":1,"x":-0.38,"y":-0.04,"z":0,"rx":-0.15,"ry":-0.1,"scale":0.8,"explode":0.05,"spread":0.1,"sm":{"x":0,"scale":0.7}}]'
       >
         <FaqKeyhanSection />
       </div>
@@ -112,7 +112,7 @@ export default function HomePage() {
         data-webild-section="ContactKeyhanSection"
         data-webild-section-id="ContactKeyhanSection-1"
         data-section="contact"
-        data-model='[{"x":0,"y":0,"z":0,"rx":0.05,"ry":0,"scale":1.05,"explode":0.0,"spread":0.0}]'
+        data-model='[{"at":0,"x":0,"y":0.05,"z":0,"rx":0.05,"ry":-0.15,"scale":0.95,"explode":0.1,"spread":0.1,"sm":{"x":0,"scale":0.7}},{"at":1,"x":0,"y":-0.02,"z":0,"rx":0.0,"ry":0.0,"scale":1.05,"explode":0.0,"spread":0.0,"sm":{"x":0,"scale":0.75}}]'
       >
         <ContactKeyhanSection />
       </div>
