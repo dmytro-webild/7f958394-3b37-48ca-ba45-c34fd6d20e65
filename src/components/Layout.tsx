@@ -32,11 +32,15 @@ export default function Layout() {
             {
               name: "FAQ",
               href: "#faq-tray-accordion-1"
+            },
+            {
+              name: "Contact",
+              href: "#contact"
             }
           ]}
           cta={{
             text: "Request Support",
-            href: "#contact-dark-form-card"
+            href: "#contact"
           }}
           introDelay={1.2}
         />
@@ -96,11 +100,11 @@ export default function Layout() {
                 },
                 {
                   text: "Request Support",
-                  href: "#contact-dark-form-card"
+                  href: "#contact"
                 },
                 {
                   text: "Network Audit",
-                  href: "#contact-dark-form-card"
+                  href: "#contact"
                 }
               ]
             },
@@ -108,16 +112,16 @@ export default function Layout() {
               title: "Contact",
               links: [
                 {
-                  text: "info@keyhansecurity.com",
-                  href: "mailto:info@keyhansecurity.com"
+                  text: "mohsen.keyhan1990@gmail.com",
+                  href: "mailto:mohsen.keyhan1990@gmail.com"
                 },
                 {
-                  text: "San Francisco Office",
-                  href: "#contact-dark-form-card"
+                  text: "WhatsApp: +971 54 540 6402",
+                  href: "https://wa.me/971545406402"
                 },
                 {
-                  text: "Privacy Policy",
-                  href: "#"
+                  text: "Direct Support",
+                  href: "#contact"
                 }
               ]
             }
