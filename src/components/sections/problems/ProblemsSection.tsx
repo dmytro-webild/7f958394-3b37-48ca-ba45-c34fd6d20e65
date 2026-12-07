@@ -1,6 +1,5 @@
 import { motion, useReducedMotion } from "motion/react";
 import { AlertCircle, CheckCircle2, WifiOff, Cable, Key, ShieldAlert, ArrowUpRight } from "lucide-react";
-import TerminalTitleSweep from "@/components/kit/TerminalTitleSweep";
 
 const PROBLEMS = [
   {
@@ -31,23 +30,23 @@ const PROBLEMS = [
 ];
 
 const pad = (n: number) => String(n).padStart(2, "0");
+const EASE = [0.19, 1, 0.22, 1] as const;
 
 export default function ProblemsSection() {
   const reduce = useReducedMotion();
 
   return (
-    <section id="problems" className="relative py-[var(--section-space)] bg-deep text-deep-foreground overflow-hidden">
+    <section id="problems" className="relative py-[var(--section-space)] bg-deep text-deep-foreground overflow-hidden border-t border-border/20">
       <div className="w-[var(--container)] mx-auto relative z-10">
         {/* Header */}
-        <div className="max-w-[50rem] mx-auto text-center mb-[clamp(3rem,6vw,5rem)]">
-          <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-sky-400 mb-3">
-            Infrastructure Remediation
+        <div className="max-w-[48rem] mx-auto text-center mb-[clamp(3rem,6vw,5rem)]">
+          <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-accent mb-2">
+            02 / Infrastructure Remediation
           </p>
-          <TerminalTitleSweep
-            text="Problems We Solve"
-            className="max-w-[16em] mx-auto text-[length:var(--text-h1)] font-heading leading-[1] tracking-[-0.04em] text-slate-50"
-          />
-          <p className="mt-4 text-[length:var(--text-body-lg)] text-slate-300">
+          <h2 className="text-[length:var(--text-h1)] font-heading leading-[0.9] tracking-[0.01em] uppercase text-deep-foreground mb-4">
+            Problems We Solve
+          </h2>
+          <p className="text-[length:var(--text-body-lg)] text-deep-foreground/75 font-body leading-relaxed">
             Eliminating IT friction, downtime, and security vulnerabilities before they impact your daily business operations.
           </p>
         </div>
@@ -59,34 +58,34 @@ export default function ProblemsSection() {
             return (
               <motion.li
                 key={item.problem}
-                initial={reduce ? false : { opacity: 0, y: 20 }}
+                initial={reduce ? false : { opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-                transition={{ duration: 0.7, ease: [0.19, 1, 0.22, 1], delay: idx * 0.08 }}
+                transition={{ duration: 0.7, ease: EASE, delay: idx * 0.08 }}
                 className="min-w-0"
               >
-                <article className="kit-card group h-full flex flex-col justify-between p-[clamp(1.5rem,2.8vw,2.25rem)] bg-[#0d1526]/80 border border-sky-500/15 hover:border-sky-500/40 transition-all duration-300">
+                <article className="kit-card group h-full flex flex-col justify-between p-[clamp(1.5rem,2.5vw,2rem)] bg-card border border-border transition-colors duration-300 hover:border-accent/50">
                   <div>
-                    <div className="flex items-center justify-between mb-4">
-                      <div className="size-10 rounded-lg bg-red-950/40 border border-red-500/20 flex items-center justify-center text-red-400">
+                    <div className="flex items-center justify-between mb-6 pb-4 border-b border-border/20">
+                      <div className="size-10 rounded-none bg-deep border border-border flex items-center justify-center text-destructive">
                         <Icon className="size-5" />
                       </div>
-                      <span className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-slate-400">
-                        {pad(idx + 1)}
+                      <span className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-deep-foreground/40">
+                        {pad(idx + 1)} / {pad(PROBLEMS.length)}
                       </span>
                     </div>
 
-                    <div className="flex items-start gap-2 mb-3">
+                    <div className="flex items-start gap-2.5 mb-4">
                       <AlertCircle className="size-4 text-amber-400 mt-1 shrink-0" />
-                      <h3 className="text-[length:var(--text-body-lg)] font-heading font-medium text-slate-100 group-hover:text-sky-300 transition-colors">
+                      <h3 className="text-[length:var(--text-body-lg)] font-heading uppercase tracking-wide text-deep-foreground group-hover:text-accent transition-colors">
                         {item.problem}
                       </h3>
                     </div>
 
-                    <div className="mt-4 pt-4 border-t border-sky-500/10 flex items-start gap-2.5">
-                      <CheckCircle2 className="size-4 text-sky-400 mt-0.5 shrink-0" />
-                      <p className="text-sm text-slate-300 leading-relaxed">
-                        <strong className="text-sky-400 font-medium">Solution: </strong>
+                    <div className="mt-4 pt-4 border-t border-border/15 flex items-start gap-2.5">
+                      <CheckCircle2 className="size-4 text-accent mt-0.5 shrink-0" />
+                      <p className="text-sm font-body text-deep-foreground/75 leading-relaxed">
+                        <strong className="text-accent font-medium uppercase text-xs tracking-wider block mb-0.5">Solution:</strong>
                         {item.solution}
                       </p>
                     </div>

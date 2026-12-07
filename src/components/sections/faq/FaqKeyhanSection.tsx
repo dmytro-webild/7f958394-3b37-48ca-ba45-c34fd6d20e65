@@ -2,7 +2,6 @@ import { useId, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import TerminalTitleSweep from "@/components/kit/TerminalTitleSweep";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -25,45 +24,47 @@ const FAQS = [
   },
 ];
 
+const EASE = [0.19, 1, 0.22, 1] as const;
+const pad = (n: number) => String(n).padStart(2, "0");
+
 export default function FaqKeyhanSection() {
   const uid = useId();
   const reduce = useReducedMotion();
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <section id="faq" aria-label="Frequently Asked Questions" className="relative bg-deep py-[var(--section-space)] text-deep-foreground overflow-hidden">
+    <section id="faq" aria-label="Frequently Asked Questions" className="relative bg-deep py-[var(--section-space)] text-deep-foreground overflow-hidden border-t border-border/20">
       <div className="mx-auto grid w-[var(--container)] grid-cols-1 gap-x-[var(--gap)] gap-y-[clamp(2rem,5vw,3rem)] lg:grid-cols-12">
         {/* Left Side Header & Contact Card */}
-        <div className="flex min-w-0 flex-col lg:sticky lg:top-[9.5rem] lg:col-span-5 lg:self-start">
-          <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-sky-400 mb-3">
-            Answers &amp; Clarity
+        <div className="flex min-w-0 flex-col lg:sticky lg:top-[8rem] lg:col-span-5 lg:self-start">
+          <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-accent mb-2">
+            06 / Answers &amp; Clarity
           </p>
-          <TerminalTitleSweep
-            text="Frequently Asked Questions"
-            className="max-w-[16em] text-balance text-[length:var(--text-h1)] font-heading leading-[1] tracking-[-0.04em] text-slate-50"
-          />
-          <p className="mt-4 max-w-[40rem] text-pretty text-[length:var(--text-body)] leading-[1.45] text-slate-300">
+          <h2 className="text-[length:var(--text-h1)] font-heading leading-[0.9] tracking-[0.01em] uppercase text-deep-foreground mb-4">
+            Frequently Asked Questions
+          </h2>
+          <p className="max-w-[36rem] text-[length:var(--text-body)] font-body leading-[1.5] text-deep-foreground/75">
             Clear information about our IT support, coverage area, and service engagement.
           </p>
 
           <motion.div
             initial={reduce ? false : { opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.4 }}
-            transition={{ duration: 0.7, ease: [0.19, 1, 0.22, 1], delay: 0.2 }}
-            className="relative mt-[clamp(2.5rem,5vw,4rem)] max-w-[26rem] kit-card rounded-[calc(var(--radius-card)*0.7)] bg-[#0d1526] p-[clamp(1.25rem,2.4vw,1.75rem)] text-slate-100 border border-sky-500/20"
+            viewport={{ once: true }}
+            transition={{ duration: 0.7, ease: EASE, delay: 0.2 }}
+            className="relative mt-[clamp(2rem,4vw,3rem)] kit-card p-6 border border-border"
           >
-            <p className="font-mono text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] text-sky-400">
+            <p className="font-mono text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] text-accent">
               Have a specific question?
             </p>
-            <p className="mt-2 text-balance text-sm text-slate-300">
+            <p className="mt-2 text-sm font-body text-deep-foreground/75 leading-relaxed">
               Ask directly via WhatsApp or email for an instant consultation.
             </p>
             <a
               href="https://wa.me/971545406402"
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-primary mt-4 min-h-[2.75rem] w-full text-center justify-center"
+              className="btn-primary mt-4 w-full text-center justify-center min-h-[2.75rem]"
             >
               <span className="btn-label">Chat on WhatsApp</span>
             </a>
@@ -71,32 +72,40 @@ export default function FaqKeyhanSection() {
         </div>
 
         {/* Right Side Accordion List */}
-        <ul className="min-w-0 lg:col-span-7 lg:col-start-6 xl:col-span-6 xl:col-start-7">
+        <ul className="min-w-0 lg:col-span-7 lg:col-start-6 xl:col-span-6 xl:col-start-7 border-b border-border/20">
           {FAQS.map((item, index) => {
             const isOpen = open === index;
+            const panelId = `${uid}-a${index}`;
+            const questionId = `${uid}-q${index}`;
+
             return (
               <motion.li
                 key={index}
-                initial={reduce ? false : { opacity: 0, y: 16 }}
+                initial={reduce ? false : { opacity: 0, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.4 }}
-                transition={{ duration: 0.7, ease: [0.19, 1, 0.22, 1], delay: Math.min(index, 6) * 0.05 }}
-                className="relative"
+                viewport={{ once: true }}
+                transition={{ duration: 0.7, ease: EASE, delay: index * 0.06 }}
+                className="border-t border-border/20"
               >
                 <h3>
                   <button
                     type="button"
-                    id={`${uid}-q${index}`}
+                    id={questionId}
                     aria-expanded={isOpen}
-                    aria-controls={`${uid}-a${index}`}
+                    aria-controls={panelId}
                     onClick={() => setOpen(isOpen ? null : index)}
-                    className="flex w-full cursor-pointer items-center justify-between gap-[clamp(1rem,3vw,2.5rem)] py-[clamp(1.25rem,2.4vw,2rem)] text-left text-[length:var(--text-body-lg)] font-heading leading-[1.4] text-slate-100 outline-none hover:text-sky-300 transition-colors"
+                    className="grid w-full cursor-pointer grid-cols-[2.5rem_minmax(0,1fr)_auto] items-baseline gap-x-4 py-[clamp(1.25rem,2.2vw,1.75rem)] text-left outline-none group"
                   >
-                    {item.title}
+                    <span aria-hidden="true" className="font-mono text-xs text-deep-foreground/40 tabular-nums">
+                      {pad(index + 1)}
+                    </span>
+                    <span className="text-[length:var(--text-body-lg)] font-heading uppercase tracking-wide text-deep-foreground group-hover:text-accent transition-colors">
+                      {item.title}
+                    </span>
                     <div
                       aria-hidden="true"
                       className={cn(
-                        "relative size-6 shrink-0 text-sky-400 transition-transform duration-300 ease-[cubic-bezier(0.19,1,0.22,1)]",
+                        "relative size-5 shrink-0 text-accent transition-transform duration-300 self-center",
                         isOpen && "rotate-45",
                       )}
                     >
@@ -108,25 +117,21 @@ export default function FaqKeyhanSection() {
                 <AnimatePresence initial={false}>
                   {isOpen && (
                     <motion.div
-                      id={`${uid}-a${index}`}
+                      id={panelId}
                       role="region"
-                      aria-labelledby={`${uid}-q${index}`}
+                      aria-labelledby={questionId}
                       initial={reduce ? { opacity: 0 } : { height: 0, opacity: 0 }}
                       animate={{ height: "auto", opacity: 1 }}
                       exit={reduce ? { opacity: 0 } : { height: 0, opacity: 0 }}
-                      transition={{ duration: 0.35, ease: [0.19, 1, 0.22, 1] }}
+                      transition={{ duration: 0.35, ease: EASE }}
                       className="overflow-hidden"
                     >
-                      <p className="max-w-[40em] pb-[clamp(1.25rem,2.4vw,2rem)] pr-[clamp(1.5rem,4vw,3rem)] text-pretty text-sm leading-[1.6] text-slate-300">
+                      <p className="pb-[clamp(1.25rem,2vw,1.75rem)] pl-[2.5rem] pr-6 text-sm font-body leading-relaxed text-deep-foreground/75">
                         {item.description}
                       </p>
                     </motion.div>
                   )}
                 </AnimatePresence>
-                <div
-                  aria-hidden="true"
-                  className="mx-0 h-px bg-[linear-gradient(90deg,transparent,rgba(56,189,248,0.25),transparent)]"
-                />
               </motion.li>
             );
           })}

@@ -1,6 +1,5 @@
 import { motion, useReducedMotion } from "motion/react";
 import { Layers, CalendarCheck, Zap } from "lucide-react";
-import TerminalTitleSweep from "@/components/kit/TerminalTitleSweep";
 
 const MODELS = [
   {
@@ -33,88 +32,90 @@ const MODELS = [
 ];
 
 const pad = (n: number) => String(n).padStart(2, "0");
+const EASE = [0.19, 1, 0.22, 1] as const;
 
 export default function EngagementSection() {
   const reduce = useReducedMotion();
 
   return (
-    <section id="engagement" className="relative py-[var(--section-space)] bg-deep text-deep-foreground overflow-hidden">
+    <section id="engagement" className="relative py-[var(--section-space)] bg-deep text-deep-foreground overflow-hidden border-t border-border/20">
       <div className="w-[var(--container)] mx-auto relative z-10">
         {/* Header */}
-        <div className="max-w-[50rem] mx-auto text-center mb-[clamp(3rem,6vw,5rem)]">
-          <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-sky-400 mb-3">
-            Flexible Agreements
+        <div className="max-w-[48rem] mx-auto text-center mb-[clamp(3rem,6vw,5rem)]">
+          <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-accent mb-2">
+            04 / Flexible Agreements
           </p>
-          <TerminalTitleSweep
-            text="Engagement Models"
-            className="max-w-[16em] mx-auto text-[length:var(--text-h1)] font-heading leading-[1] tracking-[-0.04em] text-slate-50"
-          />
-          <p className="mt-4 text-[length:var(--text-body-lg)] text-slate-300">
+          <h2 className="text-[length:var(--text-h1)] font-heading leading-[0.9] tracking-[0.01em] uppercase text-deep-foreground mb-4">
+            Engagement Models
+          </h2>
+          <p className="text-[length:var(--text-body-lg)] text-deep-foreground/75 font-body leading-relaxed">
             Tailored partnership structures aligned with your operational needs and IT budget.
           </p>
         </div>
 
-        {/* Cards Grid */}
+        {/* Column Grid */}
         <ul className="grid grid-cols-1 md:grid-cols-3 gap-[var(--gap)]">
           {MODELS.map((tier, index) => {
             const Icon = tier.icon;
             return (
               <motion.li
                 key={tier.title}
-                initial={reduce ? false : { opacity: 0, y: 24 }}
+                initial={reduce ? false : { opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-                transition={{ duration: 0.7, ease: [0.19, 1, 0.22, 1], delay: index * 0.1 }}
+                transition={{ duration: 0.7, ease: EASE, delay: index * 0.1 }}
                 className="min-w-0"
               >
                 <article
-                  className={`kit-card relative flex h-full flex-col p-[clamp(1.5rem,2.8vw,2.5rem)] ${
+                  className={`kit-card relative flex h-full flex-col justify-between p-[clamp(1.5rem,2.5vw,2.25rem)] ${
                     tier.popular
-                      ? "bg-[#0d1c33] border-2 border-sky-400 shadow-[0_0_35px_rgba(56,189,248,0.18)]"
-                      : "bg-[#0d1526]/80 border border-sky-500/15"
+                      ? "bg-card border-2 border-accent shadow-[0_0_30px_rgba(0,240,255,0.15)]"
+                      : "bg-card border border-border"
                   }`}
                 >
                   {tier.popular && (
-                    <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-sky-400 text-slate-950 font-mono text-[11px] uppercase font-bold tracking-widest px-3 py-0.5 rounded-full shadow-md">
+                    <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-accent text-accent-foreground font-mono text-[10px] uppercase font-bold tracking-widest px-3 py-0.5 shadow-md">
                       Recommended
                     </span>
                   )}
 
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="font-mono text-[length:var(--text-label)] uppercase leading-[1.3] tracking-[var(--label-tracking)] text-sky-400 flex items-center gap-2">
-                      <span>{pad(index + 1)}</span>
-                      <span>/</span>
-                      <span>{tier.label}</span>
+                  <div>
+                    <div className="flex items-center justify-between mb-4 pb-3 border-b border-border/20">
+                      <div className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-accent flex items-center gap-2">
+                        <span>{pad(index + 1)} / {pad(MODELS.length)}</span>
+                        <span>•</span>
+                        <span>{tier.label}</span>
+                      </div>
+                      <div className="size-8 bg-deep border border-border flex items-center justify-center text-accent">
+                        <Icon className="size-4" />
+                      </div>
                     </div>
-                    <div className="size-9 rounded-lg bg-sky-950/80 border border-sky-500/30 flex items-center justify-center text-sky-400">
-                      <Icon className="size-4.5" />
-                    </div>
+
+                    <h3 className="mt-2 text-[length:var(--text-h3)] font-heading uppercase tracking-wide text-deep-foreground">
+                      {tier.title}
+                    </h3>
+
+                    <p className="mt-3 text-sm leading-relaxed font-body text-deep-foreground/75">
+                      {tier.description}
+                    </p>
+
+                    <ul className="mt-6 flex flex-col gap-3 pt-6 border-t border-border/15">
+                      {tier.features.map((feature) => (
+                        <li key={feature} className="flex items-baseline gap-3">
+                          <div aria-hidden="true" className="size-1.5 shrink-0 translate-y-[-0.1em] bg-accent" />
+                          <p className="min-w-0 text-xs font-body text-deep-foreground/80">{feature}</p>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
 
-                  <h3 className="mt-2 text-[length:var(--text-h3)] font-heading font-medium text-slate-100">
-                    {tier.title}
-                  </h3>
-
-                  <p className="mt-3 text-sm leading-relaxed text-slate-300">
-                    {tier.description}
-                  </p>
-
-                  <ul className="mt-6 flex flex-col gap-3 pt-6 border-t border-sky-500/15">
-                    {tier.features.map((feature) => (
-                      <li key={feature} className="flex items-baseline gap-3">
-                        <div aria-hidden="true" className="size-[0.45rem] shrink-0 translate-y-[-0.1em] rounded-full bg-sky-400" />
-                        <p className="min-w-0 text-xs text-slate-200">{feature}</p>
-                      </li>
-                    ))}
-                  </ul>
-
-                  <div className="mt-auto pt-8">
+                  <div className="mt-8 pt-6 border-t border-border/15">
                     <a
                       href={tier.cta.href}
                       target="_blank"
                       rel="noopener noreferrer"
                       className={`btn-primary w-full text-center justify-center ${
-                        tier.popular ? "bg-sky-400 text-slate-950 hover:bg-sky-300" : ""
+                        tier.popular ? "" : "btn-secondary"
                       }`}
                     >
                       <span className="btn-label">{tier.cta.text}</span>
