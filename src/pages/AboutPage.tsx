@@ -159,8 +159,8 @@ export default function AboutPage() {
               <div className="relative rounded-[var(--radius-card)] overflow-hidden bg-card border border-border shadow-xl p-3">
                 <div className="relative aspect-[4/3] rounded-[var(--radius-image)] overflow-hidden bg-muted mb-4">
                   <img
-                    src="photo://IT engineer working in server room rack with switches and cables"
-                    alt="Mohsen Keyhan IT engineer working on server rack"
+                    src="https://img.b2bpic.net/free-photo/data-center-engineer-coding-notebook-adjusting-power-settings_482257-120677.jpg"
+                    alt="Data center engineer coding on notebook adjusting power settings"
                     className="w-full h-full object-cover"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
@@ -352,8 +352,8 @@ export default function AboutPage() {
           sendingText="Sending inquiry..."
           successText="Thank you. Mohsen will reach out to you directly."
           errorText="Unable to send. Please contact via WhatsApp +971 54 540 6402 or email mohsen.keyhan1990@gmail.com."
-          imageSrc="photo://IT administrator inspecting network cabling and switchboard in corporate server room"
-          imageAlt="Mohsen Keyhan Network Infrastructure Support"
+          imageSrc="https://img.b2bpic.net/free-photo/male-electrician-uniform-working-switchboard-electricity_169016-67788.jpg"
+          imageAlt="Male electrician in uniform working in a switchboard Electricity"
           ariaLabel="Contact Mohsen Keyhan IT technical support"
         />
       </div>
