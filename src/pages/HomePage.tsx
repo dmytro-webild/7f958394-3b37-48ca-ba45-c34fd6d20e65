@@ -28,10 +28,6 @@ export default function HomePage() {
             text: "Discuss Your Project",
             href: "https://wa.me/971545406402"
           }}
-          secondaryButton={{
-            text: "Explore Services",
-            href: "#services"
-          }}
           imageSrc="https://img.b2bpic.net/free-photo/server-infrastructure-systems-delivering-ai-automation-cloud-storage_482257-124360.jpg"
           imageAlt="server room infrastructure"
           introDelay={1.2}
