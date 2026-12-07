@@ -131,7 +131,7 @@ export default function AboutPage() {
                 <div className="pt-2 border-t border-border flex flex-col gap-2.5">
                   <div className="flex items-center gap-3 text-[length:var(--text-small)] text-muted-foreground">
                     <MapPin className="size-4 text-foreground shrink-0" />
-                    <span>Ajman, UAE (Supporting businesses across the UAE)</span>
+                    <span>Dubai, Ajman , UAE (Supporting businesses across the UAE)</span>
                   </div>
                   <div className="flex items-center gap-3 text-[length:var(--text-small)] text-muted-foreground">
                     <Mail className="size-4 text-foreground shrink-0" />
