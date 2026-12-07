@@ -1,10 +1,11 @@
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from "motion/react";
-import { List } from "lucide-react";
+import { List, ShieldCheck, Wifi, Server } from "lucide-react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import MakroTitle from "@/components/kit/MakroTitle";
 import { MotionMedia } from "@/components/kit/Media";
+import BeamsBackground from "@/components/backgrounds/BeamsBackground";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -58,12 +59,13 @@ const KpiCard = ({ kpi, index, progress, delay }: { kpi: Kpi; index: number; pro
         initial={reduce ? false : { opacity: 0, y: 32, scale: 0.94 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ ...spring, delay }}
-        className="flex flex-col gap-[clamp(0.375rem,0.8vw,0.625rem)] rounded-[var(--radius-image)] bg-card/85 p-[clamp(0.75rem,1.2vw,1.125rem)] text-card-foreground shadow-[0_1.5rem_3rem_-1.25rem_color-mix(in_srgb,var(--deep)_40%,transparent)] ring-1 ring-card/60 backdrop-blur-xl"
+        whileHover={{ scale: 1.05, transition: { duration: 0.2 } }}
+        className="flex flex-col gap-[clamp(0.375rem,0.8vw,0.625rem)] rounded-[var(--radius-image)] bg-card/85 p-[clamp(0.75rem,1.2vw,1.125rem)] text-card-foreground shadow-[0_1.5rem_3rem_-1.25rem_color-mix(in_srgb,var(--deep)_40%,transparent)] ring-1 ring-accent/30 backdrop-blur-xl"
       >
         <p className="text-[length:var(--text-small)] leading-[1.3] text-muted-foreground [overflow-wrap:anywhere]">{kpi.label}</p>
         <div className="flex flex-wrap items-center gap-x-[0.5rem] gap-y-[0.25rem]">
           <p className="whitespace-nowrap font-[family-name:var(--font-heading)] text-[length:clamp(1.25rem,2.4vw,2rem)] leading-[1.1] tracking-[var(--heading-tracking)]">{kpi.value}</p>
-          {kpi.delta && <p className="shrink-0 rounded-full bg-accent px-[0.5rem] py-[0.0625rem] text-[length:0.75rem] leading-[1.5] text-accent-foreground">{kpi.delta}</p>}
+          {kpi.delta && <p className="shrink-0 rounded-full bg-accent px-[0.5rem] py-[0.0625rem] text-[length:0.75rem] leading-[1.5] text-accent-foreground font-medium">{kpi.delta}</p>}
         </div>
         {kpi.trend && kpi.trend.length > 1 && <Spark points={kpi.trend} />}
       </motion.div>
@@ -100,11 +102,51 @@ const HeroBoardFrame = ({
       aria-label={ariaLabel ?? "Hero"}
       className={cn("relative isolate overflow-hidden bg-background pb-[var(--section-space)] pt-[clamp(6.5rem,9vw,8.5rem)] text-foreground", className)}
     >
+      {/* Animated Beams Background */}
+      <BeamsBackground lines={52} beams={48} className="opacity-70" />
+
+      {/* Cyber Grid & Ambient Glow Orbs */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,color-mix(in_srgb,var(--accent)_20%,transparent)_0%,transparent_70%)]" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_right,rgba(143,208,255,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(143,208,255,0.04)_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]" />
+
+      {/* Decorative Network Floating Badges */}
+      {!reduce && (
+        <>
+          <motion.div
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 0.85, scale: 1, y: [0, -8, 0] }}
+            transition={{ duration: 4, repeat: Infinity, repeatType: "reverse", ease: "easeInOut" }}
+            className="pointer-events-none absolute left-[6%] top-[18%] hidden rounded-2xl bg-card/70 p-3 shadow-lg backdrop-blur-md lg:flex items-center gap-2 ring-1 ring-accent/30 text-xs font-medium text-foreground"
+          >
+            <ShieldCheck className="size-4 text-accent" />
+            <span>Active Firewall Protection</span>
+          </motion.div>
+          <motion.div
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 0.85, scale: 1, y: [0, 8, 0] }}
+            transition={{ duration: 5, repeat: Infinity, repeatType: "reverse", ease: "easeInOut", delay: 1 }}
+            className="pointer-events-none absolute right-[8%] top-[15%] hidden rounded-2xl bg-card/70 p-3 shadow-lg backdrop-blur-md lg:flex items-center gap-2 ring-1 ring-accent/30 text-xs font-medium text-foreground"
+          >
+            <Wifi className="size-4 text-accent" />
+            <span>Gigabit Business Wi-Fi</span>
+          </motion.div>
+          <motion.div
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 0.85, scale: 1, y: [0, -10, 0] }}
+            transition={{ duration: 4.5, repeat: Infinity, repeatType: "reverse", ease: "easeInOut", delay: 0.5 }}
+            className="pointer-events-none absolute right-[5%] top-[48%] hidden rounded-2xl bg-card/70 p-3 shadow-lg backdrop-blur-md lg:flex items-center gap-2 ring-1 ring-accent/30 text-xs font-medium text-foreground"
+          >
+            <Server className="size-4 text-accent" />
+            <span>99.99% Server Uptime</span>
+          </motion.div>
+        </>
+      )}
+
       <div className="relative mx-auto flex w-[var(--container)] flex-col items-center text-center">
         {tag && (
-          <motion.div {...appear(24, 0)} className="flex max-w-full items-center gap-[0.5rem] rounded-full bg-card px-[0.875rem] py-[0.375rem] text-card-foreground">
-            <List aria-hidden="true" className="size-4 shrink-0 opacity-75" strokeWidth={1.5} />
-            <p className="truncate text-[length:var(--text-label)] leading-[1.5]">{tag}</p>
+          <motion.div {...appear(24, 0)} className="flex max-w-full items-center gap-[0.5rem] rounded-full bg-card/90 px-[0.875rem] py-[0.375rem] text-card-foreground ring-1 ring-accent/30 shadow-sm backdrop-blur-md">
+            <List aria-hidden="true" className="size-4 shrink-0 text-accent opacity-90" strokeWidth={1.5} />
+            <p className="truncate text-[length:var(--text-label)] leading-[1.5] font-medium">{tag}</p>
           </motion.div>
         )}
 
@@ -126,14 +168,24 @@ const HeroBoardFrame = ({
         {(primaryButton || secondaryButton) && (
           <motion.div {...appear(48, 0.6)} className="mt-[clamp(1.75rem,3.4vw,3rem)] flex flex-wrap items-center justify-center gap-x-[1rem] gap-y-[1.25rem]">
             {primaryButton && (
-              <a href={primaryButton.href} className="btn-primary btn-lg">
+              <motion.a
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.98 }}
+                href={primaryButton.href}
+                className="btn-primary btn-lg shadow-lg shadow-primary/20"
+              >
                 {primaryButton.text}
-              </a>
+              </motion.a>
             )}
             {secondaryButton && (
-              <a href={secondaryButton.href} className="btn-secondary btn-lg bg-card">
+              <motion.a
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.98 }}
+                href={secondaryButton.href}
+                className="btn-secondary btn-lg bg-card/80 backdrop-blur-md"
+              >
                 {secondaryButton.text}
-              </a>
+              </motion.a>
             )}
           </motion.div>
         )}
@@ -142,16 +194,16 @@ const HeroBoardFrame = ({
       <div className="relative mx-auto mt-[clamp(3rem,6vw,5.5rem)] w-[var(--container)]">
         <motion.div
           data-hero-board
-          initial={reduce ? false : { opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.01, delay: introDelay + BOARD_AT }}
-          className="rounded-[var(--radius-card)] bg-card p-[clamp(0.375rem,1vw,0.75rem)]"
+          initial={reduce ? false : { opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: introDelay + BOARD_AT }}
+          className="rounded-[var(--radius-card)] bg-card/90 p-[clamp(0.375rem,1vw,0.75rem)] shadow-2xl ring-1 ring-accent/30 backdrop-blur-xl"
         >
           <motion.div
             initial={reduce ? false : { opacity: 0, clipPath: "inset(6% 6% 6% 6% round 16px)" }}
             animate={{ opacity: 1, clipPath: "inset(0% 0% 0% 0% round 16px)" }}
             transition={{ ...calm, delay: introDelay + BOARD_AT }}
-            className="aspect-[4/3] overflow-hidden rounded-[var(--radius-image)] sm:aspect-[16/10] lg:aspect-[16/9]"
+            className="aspect-[4/3] overflow-hidden rounded-[var(--radius-image)] sm:aspect-[16/10] lg:aspect-[16/9] relative group"
           >
             <MotionMedia
               src={imageSrc}
@@ -160,8 +212,10 @@ const HeroBoardFrame = ({
               decoding="async"
               fetchPriority="high"
               style={{ y: imageY, scale: 1.12 }}
-              className="size-full object-cover"
+              className="size-full object-cover transition-transform duration-700 group-hover:scale-115"
             />
+            {/* Animated overlay glow line */}
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/40 via-transparent to-transparent opacity-60" />
           </motion.div>
         </motion.div>
         {kpis.slice(0, 3).map((kpi, i) => (
