@@ -101,8 +101,8 @@ export default function HomePage() {
               title: "Shared Files & User Access",
               description: "Organise shared folders, cloud storage, user permissions and secure remote access so your team works efficiently.",
               note: "Organised permissions & cloud access",
-              imageSrc: "https://img.b2bpic.net/free-photo/close-up-shot-device-data-center_482257-110744.jpg",
-              imageAlt: "Shared files and access management"
+              imageSrc: "https://img.b2bpic.net/free-photo/colleagues-work_23-2148499426.jpg",
+              imageAlt: "Colleagues at work"
             },
             {
               tag: "Networking & Wi-Fi",
