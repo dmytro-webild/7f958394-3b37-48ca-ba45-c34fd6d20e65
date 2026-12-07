@@ -7,12 +7,14 @@ import TestimonialSpotlightCarousel from "@/components/sections/testimonial/Test
 import FaqTrayAccordion from "@/components/sections/faq/FaqTrayAccordion";
 import ContactDarkFormCard from "@/components/sections/contact/ContactDarkFormCard";
 import ScrollToneBackdrop from "@/components/kit/ScrollToneBackdrop";
+import StrandField from "@/components/kit/StrandField";
 import LoaderChipFill from "@/components/loaders/LoaderChipFill";
 
 export default function HomePage() {
   return (
     <>
       <ScrollToneBackdrop />
+      <StrandField />
 
       <LoaderChipFill
         label="Keyhan Network Security"
