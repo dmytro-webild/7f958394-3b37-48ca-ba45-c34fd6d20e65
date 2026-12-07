@@ -22,8 +22,8 @@ export default function HomePage() {
         <HeroBoardFrame
           className="bg-transparent"
           tag="Business IT, Built to Work"
-          title="Your Network. Your Business. Connected."
-          description="Networking, servers and security—from fixing today's issues to planning your next upgrade."
+          title="Fewer IT Disruptions. More Focus on Your Business."
+          description="Slow computers, unreliable connections, scattered files and unsuitable software take time away from your team. Keyhan IT helps businesses resolve these problems, choose suitable tools and create a more organised, dependable working environment."
           primaryButton={{
             text: "Discuss Your Project",
             href: "https://wa.me/971545406402"
@@ -74,7 +74,36 @@ export default function HomePage() {
 
       <div id="product" data-webild-section="FeaturesStackingTilesMakro" data-webild-section-id="FeaturesStackingTilesMakro-1" data-section="product" data-tone="card">
         <FeaturesStackingTilesMakro
+          title="Practical IT Services for Your Workplace"
+          description="Combining project-based technical delivery and ongoing IT support contracts (AMC) for reliable business operations."
           items={[
+            {
+              tag: "Employee Support & AMC",
+              icon: "wrench",
+              title: "Employee Support & System Maintenance",
+              description: "Troubleshoot computers, email, printers and applications. Arrange routine checks, updates and device setup for new employees.",
+              note: "Ongoing support contracts & maintenance",
+              imageSrc: "https://img.b2bpic.net/free-photo/businessman-working-computer-with-green-monitor-office-worker_482257-32814.jpg?_wi=1",
+              imageAlt: "Employee support and IT maintenance"
+            },
+            {
+              tag: "Software Selection",
+              icon: "layers",
+              title: "Software Selection & Advice",
+              description: "Assess the needs of finance, sales, administration and IT. Compare software by cost, features, usability and compatibility. Coordinate specialist implementation with the software provider where needed.",
+              note: "Independent software evaluation & guidance",
+              imageSrc: "https://img.b2bpic.net/free-photo/electrician-overalls-focused-work-switchboard-with-fuses-using-tablet_169016-66862.jpg?_wi=1",
+              imageAlt: "Software selection and advice"
+            },
+            {
+              tag: "Shared Files & Access",
+              icon: "shield",
+              title: "Shared Files & User Access",
+              description: "Organise shared folders, cloud storage, user permissions and secure remote access so your team works efficiently.",
+              note: "Organised permissions & cloud access",
+              imageSrc: "https://img.b2bpic.net/free-photo/colleagues-work_23-2148499426.jpg",
+              imageAlt: "Colleagues at work"
+            },
             {
               tag: "Networking & Wi-Fi",
               icon: "wifi",
@@ -83,33 +112,6 @@ export default function HomePage() {
               note: "UniFi, MikroTik & HP equipment",
               imageSrc: "https://img.b2bpic.net/free-photo/male-electrician-uniform-working-switchboard-electricity_169016-67805.jpg",
               imageAlt: "Network switchboard configuration"
-            },
-            {
-              tag: "Servers & Virtualization",
-              icon: "layers",
-              title: "Servers Planned Around Your Needs",
-              description: "Configure Windows Server and VMware, manage virtual machines and plan migrations with agreed maintenance windows.",
-              note: "Agreed maintenance windows",
-              imageSrc: "https://img.b2bpic.net/free-photo/intricate-3d-cross-with-bright-lights_23-2151004923.jpg",
-              imageAlt: "Server infrastructure and virtualization"
-            },
-            {
-              tag: "Backup & Security",
-              icon: "shield",
-              title: "Control Who Connects",
-              description: "Review firewall rules, configure VPN access and separate network traffic with VLANs.",
-              note: "Firewall rules & VPN access",
-              imageSrc: "https://img.b2bpic.net/free-photo/electrician-overalls-focused-work-switchboard-with-fuses-using-tablet_169016-66862.jpg?_wi=1",
-              imageAlt: "Firewall security setup"
-            },
-            {
-              tag: "Managed Support",
-              icon: "wrench",
-              title: "Support with a Clear Scope",
-              description: "Support for existing systems and planned upgrades, with availability and scope agreed in advance.",
-              note: "Documented handover",
-              imageSrc: "https://img.b2bpic.net/free-photo/businessman-working-computer-with-green-monitor-office-worker_482257-32814.jpg?_wi=1",
-              imageAlt: "IT infrastructure support"
             }
           ]}
         />
@@ -119,60 +121,60 @@ export default function HomePage() {
         <FeaturesBentoWidgets
           className="bg-transparent"
           tag="Technical Scope"
-          title="Technical Scope"
-          description="Confirmed IT infrastructure services for offices, business locations, and server environments."
+          title="Technical Scope & Support Contracts"
+          description="Confirmed IT infrastructure project delivery and ongoing annual maintenance support (AMC) for UAE businesses."
           backgroundImageSrc="https://img.b2bpic.net/free-photo/close-up-shot-device-data-center_482257-110744.jpg"
           items={[
             {
-              tag: "Networking",
-              title: "Networking & Wi-Fi",
-              description: "Network design, switches, VLANs and Wi-Fi configuration using UniFi, MikroTik and HP equipment.",
+              tag: "Managed Support",
+              title: "Employee Support & Maintenance",
+              description: "Troubleshoot computers, email, printers and applications. Arrange routine checks, updates and device setup for new employees.",
               tags: [
-                "UniFi",
-                "MikroTik",
-                "HP Switches",
-                "VLANs"
+                "Device Setup",
+                "Helpdesk Support",
+                "Routine Checks",
+                "Printer & Email"
               ]
             },
             {
-              title: "Windows Server",
-              description: "Windows Server installation, user management, file shares and network service administration.",
-              value: "Windows Server",
-              valueLabel: "Server Administration"
+              title: "Software Selection & Advice",
+              description: "Assess the needs of finance, sales, administration and IT. Compare software by cost, features, usability and compatibility.",
+              value: "Software Advisory",
+              valueLabel: "Vendor & Tool Evaluation"
             },
             {
-              title: "Active Directory",
-              description: "Active Directory domain control, user permissions, DNS, DHCP, and Group Policy management.",
+              title: "Shared Files & User Access",
+              description: "Organise shared folders, cloud storage, user permissions and secure remote access so your team works efficiently.",
               rows: [
                 {
-                  label: "Active Directory",
+                  label: "Shared Folders",
                   value: "Configured"
                 },
                 {
-                  label: "Group Policy",
-                  value: "Applied"
+                  label: "User Access",
+                  value: "Permissions Set"
                 },
                 {
-                  label: "DNS & DHCP",
-                  value: "Active"
+                  label: "Remote Access",
+                  value: "Secured"
                 }
               ]
             },
             {
-              title: "VMware",
-              description: "VMware vSphere/ESXi virtual machine deployment, host administration, and migration planning.",
-              value: "VMware ESXi",
-              valueLabel: "Virtualization Platform"
+              title: "Servers & Virtualization",
+              description: "Configure Windows Server and VMware, manage virtual machines and plan migrations with agreed maintenance windows.",
+              value: "Windows & VMware",
+              valueLabel: "Server Administration"
             },
             {
-              title: "Veeam Backup",
-              description: "Automated Veeam backup configuration, job monitoring, and regular restore testing.",
+              title: "Veeam Backup & Recovery",
+              description: "Automated Veeam backup configuration, job monitoring, and regular restore testing to safeguard business data.",
               imageSrc: "https://img.b2bpic.net/free-photo/electrician-overalls-focused-work-switchboard-with-fuses-using-tablet_169016-66862.jpg?_wi=2",
               imageAlt: "Veeam backup management"
             },
             {
-              title: "Firewall & VPN",
-              description: "Enterprise firewall rules, secure remote VPN access, and isolated network traffic segmentation.",
+              title: "Firewall & VPN Security",
+              description: "Review firewall rules, configure secure VPN access and separate network traffic with VLANs.",
               imageSrc: "https://img.b2bpic.net/free-photo/man-working-ethernet-switch_23-2148323497.jpg",
               imageAlt: "Firewall and VPN security"
             }
@@ -192,7 +194,7 @@ export default function HomePage() {
         <TestimonialSpotlightCarousel
           tag="Workflow"
           title="A Clear Way to Work"
-          description="How Mohsen Keyhan delivers structured IT infrastructure support."
+          description="How Mohsen Keyhan delivers structured IT infrastructure support and project delivery."
           items={[
             {
               company: "Phase 01",
@@ -255,6 +257,10 @@ export default function HomePage() {
           title="Frequently Asked Questions"
           highlight="Asked Questions"
           items={[
+            {
+              title: "Do you offer ongoing IT support contracts (AMC)?",
+              description: "Yes, both project-based delivery and ongoing IT support contracts (AMC) are available depending on your business requirements."
+            },
             {
               title: "Do you provide on-site support?",
               description: "Available by arrangement, based in Ajman, UAE."
