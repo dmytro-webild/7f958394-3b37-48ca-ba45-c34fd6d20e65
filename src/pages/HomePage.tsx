@@ -131,6 +131,7 @@ export default function HomePage() {
               tag: "Managed Support",
               title: "Employee Support & Maintenance",
               description: "Troubleshoot computers, email, printers and applications. Arrange routine checks, updates and device setup for new employees.",
+              shape: "screen",
               tags: [
                 "Device Setup",
                 "Helpdesk Support",
@@ -139,46 +140,59 @@ export default function HomePage() {
               ]
             },
             {
+              tag: "Software Advisory",
               title: "Software Selection & Advice",
               description: "Assess the needs of finance, sales, administration and IT. Compare software by cost, features, usability and compatibility.",
-              value: "Software Advisory",
-              valueLabel: "Vendor & Tool Evaluation"
-            },
-            {
-              title: "Shared Files & User Access",
-              description: "Organise shared folders, cloud storage, user permissions and secure remote access so your team works efficiently.",
-              rows: [
-                {
-                  label: "Shared Folders",
-                  value: "Configured"
-                },
-                {
-                  label: "User Access",
-                  value: "Permissions Set"
-                },
-                {
-                  label: "Remote Access",
-                  value: "Secured"
-                }
+              shape: "code",
+              tags: [
+                "Vendor Evaluation",
+                "Tool Assessment",
+                "Compatibility Check"
               ]
             },
             {
+              tag: "Access Control",
+              title: "Shared Files & User Access",
+              description: "Organise shared folders, cloud storage, user permissions and secure remote access so your team works efficiently.",
+              shape: "pen",
+              tags: [
+                "Shared Folders",
+                "User Permissions",
+                "Secure Remote Access"
+              ]
+            },
+            {
+              tag: "Server Admin",
               title: "Servers & Virtualization",
               description: "Configure Windows Server and VMware, manage virtual machines and plan migrations with agreed maintenance windows.",
-              value: "",
-              valueLabel: "Server Administration"
+              shape: "chart",
+              tags: [
+                "Windows Server",
+                "VMware",
+                "Maintenance Windows"
+              ]
             },
             {
+              tag: "Data Protection",
               title: "Veeam Backup & Recovery",
               description: "Automated Veeam backup configuration, job monitoring, and regular restore testing to safeguard business data.",
-              imageSrc: "https://img.b2bpic.net/free-photo/electrician-overalls-focused-work-switchboard-with-fuses-using-tablet_169016-66862.jpg?_wi=2",
-              imageAlt: "Veeam backup management"
+              shape: "bag",
+              tags: [
+                "Veeam Backup",
+                "Job Monitoring",
+                "Restore Testing"
+              ]
             },
             {
+              tag: "Network Security",
               title: "Firewall & VPN Security",
               description: "Review firewall rules, configure secure VPN access and separate network traffic with VLANs.",
-              imageSrc: "https://img.b2bpic.net/free-photo/man-working-ethernet-switch_23-2148323497.jpg",
-              imageAlt: "Firewall and VPN security"
+              shape: "globe",
+              tags: [
+                "Firewall Rules",
+                "VPN Access",
+                "VLAN Segmentation"
+              ]
             }
           ]}
         />
