@@ -181,7 +181,7 @@ const HeroBoardFrame = ({
                     whileHover={{ scale: 1.03 }}
                     whileTap={{ scale: 0.98 }}
                     href={primaryButton.href}
-                    className="btn-primary btn-lg shadow-lg shadow-primary/30"
+                    className="btn-secondary btn-lg bg-white/10 text-white hover:bg-white/20 border border-white/20 backdrop-blur-md"
                   >
                     {primaryButton.text}
                   </motion.a>
