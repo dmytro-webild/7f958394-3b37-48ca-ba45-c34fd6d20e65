@@ -150,7 +150,7 @@ export default function HeroBoardFrame({
                   Interactive Server &amp; Network Core 3D
                 </span>
               </div>
-              <span className="font-mono text-xs text-slate-400 hidden sm:inline-block">Ajman • UAE Node</span>
+              <span className="font-mono text-xs text-slate-400 hidden sm:inline-block">Dubai • UAE Node</span>
             </div>
 
             <HeroNetworkSculpture />
