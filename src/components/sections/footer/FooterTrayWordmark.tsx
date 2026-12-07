@@ -2,12 +2,11 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import Media from "@/components/kit/Media";
+import TerminalNotch from "@/components/kit/TerminalNotch";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
 type FooterLink = { text: string; href: string };
-
 type FooterColumn = { title: string; links: FooterLink[] };
 
 type FooterTrayWordmarkProps = {
@@ -21,9 +20,18 @@ type FooterTrayWordmarkProps = {
   className?: string;
 };
 
-const spring = { type: "spring", bounce: 0.2, duration: 1 } as const;
+const EXPO_OUT = [0.19, 1, 0.22, 1] as const;
 
-const FooterTrayWordmark = ({ brand, logoSrc, wordmark, columns = [], copyright, topText = "Back to top", ariaLabel, className }: FooterTrayWordmarkProps) => {
+export default function FooterTrayWordmark({
+  brand,
+  logoSrc,
+  wordmark,
+  columns = [],
+  copyright,
+  topText = "Back to top",
+  ariaLabel,
+  className,
+}: FooterTrayWordmarkProps) {
   const reduce = useReducedMotion();
   const boxRef = useRef<HTMLDivElement>(null);
   const measureRef = useRef<HTMLParagraphElement>(null);
@@ -45,76 +53,80 @@ const FooterTrayWordmark = ({ brand, logoSrc, wordmark, columns = [], copyright,
     return () => observer.disconnect();
   }, [mark]);
 
-  const rise = (delay: number) =>
-    reduce ? {} : { initial: { opacity: 0, y: 24 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, amount: 0.3 }, transition: { ...spring, delay } };
-
-  const shown = columns.slice(0, 4);
-
   return (
-    <footer aria-label={ariaLabel ?? `${brand} footer`} className={cn("relative bg-background pt-[calc(var(--section-space)/2)] text-foreground", className)}>
-      <div className="relative isolate mx-[var(--panel-inset)] mb-[var(--panel-inset)] overflow-hidden rounded-[var(--radius-card)] bg-card pt-[clamp(2.5rem,5vw,4.5rem)] text-card-foreground">
-        <div className="mx-auto grid w-[var(--container)] grid-cols-1 gap-x-[var(--gap)] gap-y-[clamp(2.5rem,5vw,3.5rem)] lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
-          <motion.a {...rise(0)} href="#" aria-label={brand} className="flex w-fit min-w-0 items-start">
-            {logoSrc ? (
-              <Media src={logoSrc} alt={brand} loading="lazy" decoding="async" className="h-[clamp(2rem,3vw,2.5rem)] w-auto max-w-[60vw] object-contain" />
-            ) : (
-              <p className="font-[family-name:var(--font-heading)] text-[length:var(--text-h3)] leading-[1.2] tracking-[var(--heading-tracking)] [overflow-wrap:anywhere]">{brand}</p>
-            )}
-          </motion.a>
-
-          {shown.length > 0 && (
-            <nav aria-label="Footer" className="grid grid-cols-2 gap-x-[var(--gap)] gap-y-[2.5rem] sm:grid-cols-4">
-              {shown.map((column, i) => (
-                <motion.div key={`${i}-${column.title}`} {...rise(0.1 + i * 0.08)} className="flex min-w-0 flex-col gap-[1rem]">
-                  <h3 className="text-[length:var(--text-label)] leading-[1.5] text-muted-foreground [overflow-wrap:anywhere]">{column.title}</h3>
-                  <div className="flex flex-col gap-[0.5rem]">
-                    {column.links.slice(0, 8).map((link, j) => (
-                      <a
-                        key={`${j}-${link.text}`}
-                        href={link.href}
-                        className="w-fit text-[length:var(--text-body)] leading-[1.5] [overflow-wrap:anywhere] transition-opacity duration-300 hover:opacity-60"
-                      >
-                        {link.text}
-                      </a>
-                    ))}
-                  </div>
-                </motion.div>
-              ))}
-            </nav>
-          )}
-        </div>
-
-        <div className="mx-auto mt-[clamp(3rem,6vw,5rem)] flex w-[var(--container)] flex-wrap items-center justify-between gap-x-[var(--gap)] gap-y-[0.75rem] border-t border-border pt-[1.25rem]">
-          {copyright && <p className="text-[length:var(--text-small)] leading-[1.5] text-muted-foreground">{copyright}</p>}
-          <a href="#" className="group flex items-center gap-[0.625rem] text-[length:var(--text-small)] leading-[1.5]">
-            {topText}
-            <div className="flex size-[2rem] items-center justify-center rounded-[0.625rem] bg-background transition-colors duration-300 group-hover:bg-accent">
-              <svg aria-hidden="true" viewBox="0 0 24 24" className="size-[1rem]" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M12 20V4M5 11l7-7 7 7" />
-              </svg>
+    <footer aria-label={ariaLabel ?? `${brand} footer`} className={cn("relative z-[2] -mt-[1.25rem] bg-deep text-deep-foreground lg:-mt-[2.5rem]", className)}>
+      <TerminalNotch top={{ from: 1, to: -1 }} className="overflow-hidden bg-deep border-t border-sky-500/15 pt-12">
+        <div className="mx-auto w-[var(--container)] pb-[clamp(1.5rem,3vw,2.5rem)] pt-[clamp(2.5rem,5vw,4rem)]">
+          <div className="grid gap-[clamp(3rem,6vw,4rem)] lg:grid-cols-12 lg:gap-x-[var(--gap)]">
+            <div className="flex min-w-0 flex-col items-start gap-[clamp(1.25rem,2.5vw,2rem)] lg:col-span-4">
+              <a href="#" className="block max-w-full">
+                {logoSrc ? (
+                  <img src={logoSrc} alt={brand} loading="lazy" decoding="async" className="h-[2.2rem] w-auto max-w-[14rem] object-contain" />
+                ) : (
+                  <p className="text-[length:var(--text-h3)] font-heading font-medium leading-none text-slate-100">{brand}</p>
+                )}
+              </a>
+              <p className="max-w-[20rem] text-xs text-slate-400 font-mono leading-relaxed">
+                Specialist-led IT infrastructure, server virtualization, Veeam disaster recovery, and enterprise networking in Ajman, UAE.
+              </p>
             </div>
-          </a>
-        </div>
 
-        <div ref={boxRef} aria-hidden="true" className="relative mx-auto mt-[clamp(1.5rem,4vw,3rem)] w-[var(--container)] min-w-0">
-          <p ref={measureRef} className="invisible absolute left-0 top-0 w-max whitespace-pre font-[family-name:var(--font-heading)] text-[length:var(--text-display)] font-semibold leading-none tracking-[-0.07em]">
-            {mark}
-          </p>
-          <div style={{ fontSize: `calc(var(--text-display) * ${scale})` }} className="h-[0.78em] overflow-hidden">
-            <motion.p
-              initial={reduce ? false : { y: "0.3em" }}
-              whileInView={{ y: "0em" }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={spring}
-              className="whitespace-pre bg-linear-to-b from-foreground to-foreground/35 bg-clip-text font-[family-name:var(--font-heading)] font-semibold leading-none tracking-[-0.07em] text-transparent"
-            >
+            {columns.length > 0 && (
+              <div className="grid min-w-0 grid-cols-2 gap-x-[var(--gap)] gap-y-[clamp(2rem,4vw,3rem)] sm:grid-cols-3 lg:col-span-8 lg:col-start-5">
+                {columns.map((column, i) => (
+                  <nav key={`${i}-${column.title}`} aria-label={column.title} className="min-w-0">
+                    <p className="font-mono text-xs font-semibold uppercase leading-none tracking-[var(--label-tracking)] text-sky-400">
+                      {column.title}
+                    </p>
+                    <ul className="mt-[clamp(1.25rem,2.5vw,1.75rem)] flex flex-col gap-2.5">
+                      {column.links.map((link, j) => (
+                        <li key={`${j}-${link.text}`}>
+                          <a
+                            href={link.href}
+                            className="text-xs text-slate-300 hover:text-sky-300 transition-colors duration-200"
+                          >
+                            {link.text}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </nav>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <div className="mt-[clamp(3rem,6vw,5rem)] flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-t border-sky-500/15 pt-6">
+            {copyright && <p className="text-xs text-slate-400">{copyright}</p>}
+            <a href="#" className="group flex items-center gap-2 text-xs font-mono text-slate-300 hover:text-sky-400 transition-colors">
+              <span>{topText}</span>
+              <div className="flex size-7 items-center justify-center rounded-lg bg-sky-950/60 border border-sky-500/20 group-hover:border-sky-400">
+                <svg aria-hidden="true" viewBox="0 0 24 24" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M12 20V4M5 11l7-7 7 7" />
+                </svg>
+              </div>
+            </a>
+          </div>
+
+          {/* Large Scale Wordmark */}
+          <div ref={boxRef} aria-hidden="true" className="relative mx-auto mt-[clamp(2rem,5vw,4rem)] w-full min-w-0">
+            <p ref={measureRef} className="invisible absolute left-0 top-0 w-max whitespace-pre font-heading text-[length:var(--text-display)] font-semibold leading-none tracking-[-0.07em]">
               {mark}
-            </motion.p>
+            </p>
+            <div style={{ fontSize: `calc(var(--text-display) * ${scale})` }} className="h-[0.78em] overflow-hidden">
+              <motion.p
+                initial={reduce ? false : { y: "0.3em" }}
+                whileInView={{ y: "0em" }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.8, ease: EXPO_OUT }}
+                className="whitespace-pre bg-linear-to-b from-slate-100 to-slate-100/20 bg-clip-text font-heading font-semibold leading-none tracking-[-0.07em] text-transparent"
+              >
+                {mark}
+              </motion.p>
+            </div>
           </div>
         </div>
-      </div>
+      </TerminalNotch>
     </footer>
   );
-};
-
-export default FooterTrayWordmark;
+}
