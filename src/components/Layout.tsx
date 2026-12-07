@@ -112,7 +112,7 @@ export default function Layout() {
                   href: "https://wa.me/971545406402"
                 },
                 {
-                  text: "Ajman, UAE (Support by arrangement)",
+                  text: "Ajman , Dubai , UAE (Support by arrangement)",
                   href: "#contact-dark-form-card"
                 }
               ]
