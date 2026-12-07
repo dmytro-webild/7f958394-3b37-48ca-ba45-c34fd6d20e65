@@ -2,6 +2,7 @@ import HeroBoardFrame from "@/components/sections/hero/HeroBoardFrame";
 import AboutStatementIconRow from "@/components/sections/about/AboutStatementIconRow";
 import FeaturesStackingTilesMakro from "@/components/sections/features/FeaturesStackingTilesMakro";
 import FeaturesBentoWidgets from "@/components/sections/features/FeaturesBentoWidgets";
+import LiquidGlassCarouselSection from "@/components/sections/showcase/LiquidGlassCarouselSection";
 import TestimonialSpotlightCarousel from "@/components/sections/testimonial/TestimonialSpotlightCarousel";
 import FaqTrayAccordion from "@/components/sections/faq/FaqTrayAccordion";
 import ContactDarkFormCard from "@/components/sections/contact/ContactDarkFormCard";
@@ -195,6 +196,15 @@ export default function HomePage() {
               valueLabel: "VMware servers backed up"
             }
           ]}
+        />
+      </div>
+
+      <div id="showcase" data-webild-section="LiquidGlassCarouselSection" data-webild-section-id="LiquidGlassCarouselSection-1" data-section="showcase" data-tone="card">
+        <LiquidGlassCarouselSection
+          tag="Deployment Portfolio"
+          title="Infrastructure & security in motion"
+          highlight="security in motion"
+          description="Slide through live key deployments across enterprise Wi-Fi networks, VMware clusters, firewall defense systems, and CCTV security installations."
         />
       </div>
 

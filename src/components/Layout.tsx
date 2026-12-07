@@ -22,6 +22,10 @@ export default function Layout() {
               href: "#services"
             },
             {
+              name: "Showcase",
+              href: "#showcase"
+            },
+            {
               name: "Clients",
               href: "#customers"
             },
