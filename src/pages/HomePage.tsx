@@ -301,7 +301,7 @@ export default function HomePage() {
             description: "Speak directly with Owen Murphy for server and firewall consultations.",
             cta: {
               text: "Get support",
-              href: "#contact-dark-form-card"
+              href: "#contact"
             },
             imageSrc: "https://img.b2bpic.net/free-photo/close-up-man-holding-bottle-bar_23-2149220921.jpg",
             imageAlt: "Close up man holding bottle at bar"
@@ -309,9 +309,13 @@ export default function HomePage() {
         />
       </div>
 
-      <div id="contact-dark-form-card" data-webild-section="ContactDarkFormCard" data-webild-section-id="ContactDarkFormCard-1" data-section="contact-dark-form-card">
+      <div id="contact" data-webild-section="ContactDarkFormCard" data-webild-section-id="ContactDarkFormCard-1" data-section="contact">
         <ContactDarkFormCard
           title="Speak Directly with an IT Engineer"
+          subtitle="Connect with Mohsen Keyhan directly on WhatsApp or send us a message for network & security support."
+          whatsappNumber="+971545406402"
+          whatsappUrl="https://wa.me/971545406402"
+          email="mohsen.keyhan1990@gmail.com"
           formTitle="Send Us a Message"
           fields={{
             name: "Full Name",
@@ -320,15 +324,15 @@ export default function HomePage() {
             message: "Project Details or Support Need"
           }}
           placeholders={{
-            name: "e.g. Owen Murphy",
-            email: "info@keyhansecurity.com",
+            name: "e.g. Mohsen Keyhan",
+            email: "mohsen.keyhan1990@gmail.com",
             company: "e.g. Enterprise Solutions",
             message: "Describe your network, firewall, or IT infrastructure requirements"
           }}
           submitText="Submit Request"
           sendingText="Sending request..."
           successText="Thank you. An engineer will contact you shortly."
-          errorText="Unable to send. Please call  directly."
+          errorText="Unable to send. Please try again or message via WhatsApp."
           imageSrc="https://img.b2bpic.net/free-photo/male-electrician-works-switchboard-overalls-against-backdrop-emergency-lighting_169016-66784.jpg"
           imageAlt="A male electrician works in a switchboard in overalls against the backdrop of emergency lighting"
           ariaLabel="Contact Keyhan Network Security technical team"
