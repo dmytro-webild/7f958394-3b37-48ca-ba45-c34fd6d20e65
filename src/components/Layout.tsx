@@ -26,10 +26,6 @@ export default function Layout() {
               href: "#showcase"
             },
             {
-              name: "Clients",
-              href: "#customers"
-            },
-            {
               name: "FAQ",
               href: "#faq-tray-accordion-1"
             }

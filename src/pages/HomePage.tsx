@@ -3,7 +3,6 @@ import AboutStatementIconRow from "@/components/sections/about/AboutStatementIco
 import FeaturesStackingTilesMakro from "@/components/sections/features/FeaturesStackingTilesMakro";
 import FeaturesBentoWidgets from "@/components/sections/features/FeaturesBentoWidgets";
 import LiquidGlassCarouselSection from "@/components/sections/showcase/LiquidGlassCarouselSection";
-import TestimonialSpotlightCarousel from "@/components/sections/testimonial/TestimonialSpotlightCarousel";
 import FaqTrayAccordion from "@/components/sections/faq/FaqTrayAccordion";
 import ContactDarkFormCard from "@/components/sections/contact/ContactDarkFormCard";
 import ScrollToneBackdrop from "@/components/kit/ScrollToneBackdrop";
@@ -203,67 +202,6 @@ export default function HomePage() {
           tag="Infrastructure Focus"
           title="Infrastructure Focus"
           description="Illustrative infrastructure imagery. Each project is scoped individually."
-        />
-      </div>
-
-      <div id="customers" data-webild-section="TestimonialSpotlightCarousel" data-webild-section-id="TestimonialSpotlightCarousel-1" data-section="customers">
-        <TestimonialSpotlightCarousel
-          tag="Workflow"
-          title="A Clear Way to Work"
-          description="How Mohsen Keyhan delivers structured IT infrastructure support and project delivery."
-          items={[
-            {
-              company: "Phase 01",
-              quote: "Start with your requirements and current issues.",
-              name: "Understand",
-              role: "Requirement Analysis",
-              imageSrc: "https://img.b2bpic.net/free-photo/businessman-working-computer-with-green-monitor-office-worker_482257-32814.jpg?_wi=2",
-              stats: [
-                {
-                  label: "Phase",
-                  value: "Initial Review"
-                },
-                {
-                  label: "Focus",
-                  value: "Core Needs"
-                }
-              ]
-            },
-            {
-              company: "Phase 02",
-              quote: "Define the work, responsibilities and delivery expectations.",
-              name: "Agree",
-              role: "Scope Definition",
-              imageSrc: "https://img.b2bpic.net/free-photo/electrician-overalls-focused-work-switchboard-with-fuses-using-tablet_169016-66862.jpg?_wi=3",
-              stats: [
-                {
-                  label: "Phase",
-                  value: "Agreed Scope"
-                },
-                {
-                  label: "Focus",
-                  value: "Clear Expectations"
-                }
-              ]
-            },
-            {
-              company: "Phase 03",
-              quote: "Configure, test and document the agreed solution.",
-              name: "Deliver",
-              role: "Implementation & Handover",
-              imageSrc: "https://img.b2bpic.net/free-photo/male-electrician-works-switchboard-overalls-against-backdrop-emergency-lighting_169016-66784.jpg?_wi=1",
-              stats: [
-                {
-                  label: "Phase",
-                  value: "Deployment"
-                },
-                {
-                  label: "Handover",
-                  value: "Documented Solution"
-                }
-              ]
-            }
-          ]}
         />
       </div>
 
