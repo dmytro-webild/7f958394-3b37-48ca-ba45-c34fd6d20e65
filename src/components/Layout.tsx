@@ -10,12 +10,8 @@ export default function Layout() {
           brand="Keyhan Network Security"
           navItems={[
             {
-              name: "About",
-              href: "/#about"
-            },
-            {
               name: "About Me",
-              href: "/about"
+              href: "/about-me"
             },
             {
               name: "Architecture",
@@ -75,7 +71,7 @@ export default function Layout() {
               links: [
                 {
                   text: "About Me",
-                  href: "/about"
+                  href: "/about-me"
                 },
                 {
                   text: "About Infrastructure",
