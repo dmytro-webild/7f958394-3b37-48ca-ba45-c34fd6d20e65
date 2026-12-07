@@ -5,6 +5,7 @@ import FeaturesBentoWidgets from "@/components/sections/features/FeaturesBentoWi
 import LiquidGlassCarouselSection from "@/components/sections/showcase/LiquidGlassCarouselSection";
 import FaqTrayAccordion from "@/components/sections/faq/FaqTrayAccordion";
 import ContactDarkFormCard from "@/components/sections/contact/ContactDarkFormCard";
+import SkewMarqueeCta from "@/components/sections/cta/SkewMarqueeCta";
 import ScrollToneBackdrop from "@/components/kit/ScrollToneBackdrop";
 import StrandField from "@/components/kit/StrandField";
 import LoaderChipFill from "@/components/loaders/LoaderChipFill";
@@ -273,6 +274,13 @@ export default function HomePage() {
           imageSrc="https://img.b2bpic.net/free-photo/male-electrician-works-switchboard-overalls-against-backdrop-emergency-lighting_169016-66784.jpg?_wi=2"
           imageAlt="Mohsen Keyhan IT infrastructure support"
           ariaLabel="Contact Mohsen Keyhan IT technical support"
+        />
+      </div>
+
+      <div id="cta-skew-marquee" data-webild-section="SkewMarqueeCta" data-webild-section-id="SkewMarqueeCta-1" data-section="cta-skew-marquee">
+        <SkewMarqueeCta
+          text="KEYHAN NETWORK SECURITY • FEWER IT DISRUPTIONS • MORE FOCUS ON YOUR BUSINESS"
+          secondText="NETWORKS & WI-FI • SERVERS & VIRTUALIZATION • BACKUP & SECURITY • TECHNICAL SUPPORT"
         />
       </div>
     </>
