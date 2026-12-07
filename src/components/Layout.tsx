@@ -3,7 +3,7 @@ import NavbarFloatingPill from "@/components/navbars/NavbarFloatingPill";
 import FooterTrayWordmark from "@/components/sections/footer/FooterTrayWordmark";
 
 export default function Layout() {
-  const logoUrl = "https://storage.googleapis.com/webild/users/user_3N8RdR5YwzRMW7WPphcKiDpWETi/uploaded-1796634710153-4rydxalb.png";
+  const logoUrl = "https://storage.googleapis.com/webild/users/user_3N8RdR5YwzRMW7WPphcKiDpWETi/uploaded-1796637210380-3vmder7i.png";
 
   return (
     <div className="relative isolate min-h-svh flex flex-col bg-[#080c14] text-slate-100 selection:bg-sky-500 selection:text-slate-950">
@@ -35,6 +35,7 @@ export default function Layout() {
       <footer data-webild-section="Footer" data-section="footer" className="bg-[#05080f] border-t border-sky-500/15">
         <FooterTrayWordmark
           brand="Keyhan IT"
+          logoSrc={logoUrl}
           wordmark="Keyhan IT."
           columns={[
             {

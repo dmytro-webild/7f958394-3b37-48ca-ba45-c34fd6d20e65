@@ -1,3 +1,6 @@
+import ModelStage from "@/components/kit/ModelStage";
+import ServerAssemblyModel from "@/components/models/ServerAssemblyModel";
+
 import HeroBoardFrame from "@/components/sections/hero/HeroBoardFrame";
 import ServicesSection from "@/components/sections/services/ServicesSection";
 import ProblemsSection from "@/components/sections/problems/ProblemsSection";
@@ -10,12 +13,21 @@ import ContactKeyhanSection from "@/components/sections/contact/ContactKeyhanSec
 export default function HomePage() {
   return (
     <>
-      {/* HERO SECTION */}
-      <div id="home" data-webild-section="HeroBoardFrame" data-webild-section-id="HeroBoardFrame-1" data-section="home">
+      {/* 3D SCENIC MODEL STAGE (PERSISTENT PAGE-WIDE CANVAS) */}
+      <ModelStage model={<ServerAssemblyModel />} scale={1.2} />
+
+      {/* HERO SECTION - STORYBOARD STAGE 1: FLOATING SERVER ASSEMBLY REVEALED WITH K LOGO */}
+      <div
+        id="home"
+        data-webild-section="HeroBoardFrame"
+        data-webild-section-id="HeroBoardFrame-1"
+        data-section="home"
+        data-model='[{"x":0,"y":-0.05,"z":0,"rx":0.05,"ry":-0.3,"scale":0.95,"explode":0.0,"spread":0.0}]'
+      >
         <HeroBoardFrame
-          title="Reliable IT. Built Around Your Business."
-          description="Networking, servers, virtualization, backup, and security—planned, configured, and supported with clarity."
-          locationLine="Based in UAE • Support by arrangement"
+          title="Infrastructure. Engineered to Perform."
+          description="Networking, servers, virtualization, backup, and security—planned, configured, and supported with clarity by Keyhan IT."
+          locationLine="Based in Ajman, UAE • Support by arrangement"
           primaryButton={{
             text: "Discuss Your IT Needs",
             href: "https://wa.me/971545406402",
@@ -28,38 +40,80 @@ export default function HomePage() {
         />
       </div>
 
-      {/* 1. SERVICES */}
-      <div id="services" data-webild-section="ServicesSection" data-webild-section-id="ServicesSection-1" data-section="services">
+      {/* 1. SERVICES SECTION - STORYBOARD STAGE 2: EXPLODED VIEW FOR NETWORKING & COMPUTE */}
+      <div
+        id="services"
+        data-webild-section="ServicesSection"
+        data-webild-section-id="ServicesSection-1"
+        data-section="services"
+        data-model='[{"x":0.38,"y":0,"z":0,"rx":0.2,"ry":0.75,"scale":1.05,"explode":0.85,"spread":0.75}]'
+      >
         <ServicesSection />
       </div>
 
-      {/* 2. PROBLEMS WE SOLVE */}
-      <div id="problems" data-webild-section="ProblemsSection" data-webild-section-id="ProblemsSection-1" data-section="problems">
+      {/* 2. PROBLEMS WE SOLVE - STORYBOARD STAGE 3: EXPLODED VIEW FOR SECURITY & VIRTUALIZATION */}
+      <div
+        id="problems"
+        data-webild-section="ProblemsSection"
+        data-webild-section-id="ProblemsSection-1"
+        data-section="problems"
+        data-model='[{"x":-0.38,"y":0,"z":0,"rx":-0.15,"ry":-0.85,"scale":1.1,"explode":1.15,"spread":0.85}]'
+      >
         <ProblemsSection />
       </div>
 
       {/* 3. PROCESS / HOW WE WORK */}
-      <div id="process" data-webild-section="ProcessSection" data-webild-section-id="ProcessSection-1" data-section="process">
+      <div
+        id="process"
+        data-webild-section="ProcessSection"
+        data-webild-section-id="ProcessSection-1"
+        data-section="process"
+        data-model='[{"x":0.38,"y":0,"z":0,"rx":0.1,"ry":1.2,"scale":1.0,"explode":0.55,"spread":0.6}]'
+      >
         <ProcessSection />
       </div>
 
       {/* 4. ENGAGEMENT MODELS */}
-      <div id="engagement" data-webild-section="EngagementSection" data-webild-section-id="EngagementSection-1" data-section="engagement">
+      <div
+        id="engagement"
+        data-webild-section="EngagementSection"
+        data-webild-section-id="EngagementSection-1"
+        data-section="engagement"
+        data-model='[{"x":-0.38,"y":0,"z":0,"rx":-0.1,"ry":-1.1,"scale":0.95,"explode":0.4,"spread":0.5}]'
+      >
         <EngagementSection />
       </div>
 
       {/* 5. ABOUT KEYHAN IT */}
-      <div id="about" data-webild-section="AboutKeyhanSection" data-webild-section-id="AboutKeyhanSection-1" data-section="about">
+      <div
+        id="about"
+        data-webild-section="AboutKeyhanSection"
+        data-webild-section-id="AboutKeyhanSection-1"
+        data-section="about"
+        data-model='[{"x":0.38,"y":0,"z":0,"rx":0.1,"ry":0.6,"scale":0.9,"explode":0.25,"spread":0.3}]'
+      >
         <AboutKeyhanSection />
       </div>
 
       {/* 6. FAQ */}
-      <div id="faq" data-webild-section="FaqKeyhanSection" data-webild-section-id="FaqKeyhanSection-1" data-section="faq">
+      <div
+        id="faq"
+        data-webild-section="FaqKeyhanSection"
+        data-webild-section-id="FaqKeyhanSection-1"
+        data-section="faq"
+        data-model='[{"x":-0.38,"y":0,"z":0,"rx":-0.15,"ry":-0.4,"scale":0.85,"explode":0.15,"spread":0.2}]'
+      >
         <FaqKeyhanSection />
       </div>
 
-      {/* 7. CONTACT */}
-      <div id="contact" data-webild-section="ContactKeyhanSection" data-webild-section-id="ContactKeyhanSection-1" data-section="contact">
+      {/* 7. CONTACT - STORYBOARD STAGE 5: LET'S BUILD YOUR NEXT INFRASTRUCTURE CONTACT SCENE */}
+      <div
+        id="contact"
+        data-webild-section="ContactKeyhanSection"
+        data-webild-section-id="ContactKeyhanSection-1"
+        data-section="contact"
+        data-model='[{"x":0,"y":0,"z":0,"rx":0.05,"ry":0,"scale":1.05,"explode":0.0,"spread":0.0}]'
+      >
         <ContactKeyhanSection />
       </div>
     </>
